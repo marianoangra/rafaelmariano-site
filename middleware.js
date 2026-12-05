@@ -40,7 +40,11 @@ export default async function middleware(request) {
       headers: { ...HEADERS, 'WWW-Authenticate': 'Basic realm="vida", charset="UTF-8"' },
     });
   }
-  const r = await fetch(blobUrl, { headers: { authorization: `Bearer ${token}` }, cache: 'no-store' });
+  // /vida/relatorio -> relatorio.html no mesmo Blob; o resto -> index.html
+  const caminho = new URL(request.url).pathname.replace(/\/+$/, '');
+  const arquivo = caminho === '/vida/relatorio' ? 'relatorio.html' : 'index.html';
+  const alvo = blobUrl.replace(/[^/]+$/, arquivo);
+  const r = await fetch(alvo, { headers: { authorization: `Bearer ${token}` }, cache: 'no-store' });
   if (!r.ok) return new Response('Painel indisponível.', { status: 502, headers: HEADERS });
   return new Response(await r.text(), {
     status: 200,
