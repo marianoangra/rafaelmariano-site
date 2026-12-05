@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /vida
 
 Sitemap: https://www.rafaelmariano.com.br/sitemap.xml
