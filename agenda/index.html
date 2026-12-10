@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Agenda de entrevistas · Rafael Mariano</title>
+<meta property="og:title" content="Agenda de entrevistas · Rafael Mariano">
+<meta property="og:description" content="Tour Histórias Fortes em São Paulo. Escolha o seu horário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#111;--panel2:#1b1b1b;--lime:#d4fc79;--text:#f5f5f2;--mute:#adada6;--line:#2a2a2a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-family:Poppins,"DM Sans",sans-serif;line-height:1.12;letter-spacing:-.02em}
+.wrap{width:min(760px,100% - 2rem);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.marca{font-family:Poppins,sans-serif;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.marca span{color:var(--lime)}
+.ig{color:var(--mute);font-size:.95rem;text-decoration:none}
+.hero{padding:3rem 0 1.5rem}
+.selo{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#000;background:var(--lime);padding:.25rem .6rem;border-radius:999px;margin-bottom:1rem}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.hero p{color:var(--mute);margin-top:.9rem;max-width:58ch}
+.passos{display:grid;gap:.75rem;margin:1.5rem 0 2.5rem;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:2rem 1fr;gap:.75rem;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.passos li::before{content:counter(p);font-family:Poppins,sans-serif;font-weight:700;color:#000;background:var(--lime);width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center}
+h2{font-size:1.5rem;margin-bottom:1rem}
+.dia{margin-bottom:1.25rem}
+.dia h3{font-size:1rem;font-weight:600;color:var(--mute);margin-bottom:.5rem}
+.horas{display:flex;flex-wrap:wrap;gap:.5rem}
+.slot{font:600 1rem "DM Sans",sans-serif;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.65rem 1rem;min-width:5.5rem;cursor:pointer}
+.slot:hover{border-color:var(--lime)}
+.slot[aria-pressed="true"]{background:var(--lime);color:#000;border-color:var(--lime)}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;margin:2rem 0 3rem;display:grid;gap:1rem}
+.escolhido{font-family:Poppins,sans-serif;font-weight:600}
+.escolhido b{color:var(--lime)}
+label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+label small{color:var(--mute);font-weight:400}
+input,textarea{font:inherit;color:var(--text);background:#000;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;width:100%}
+input:focus,textarea:focus{border-color:var(--lime);outline:none}
+textarea{min-height:5.5rem;resize:vertical}
+.hp{position:absolute;left:-9999px}
+button[type=submit]{font:700 1.05rem Poppins,sans-serif;color:#000;background:var(--lime);border:0;border-radius:12px;padding:.9rem 1.2rem;cursor:pointer}
+button[type=submit]:disabled{opacity:.5;cursor:wait}
+.msg{min-height:1.5rem;font-weight:500}
+.msg.erro{color:#ff8a80}
+.ok{background:var(--panel);border:1px solid var(--lime);border-radius:16px;padding:1.5rem;margin:2rem 0 3rem}
+.ok h2{color:var(--lime)}
+.carregando{color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;padding:1.5rem 0 2.5rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="marca" href="/">Rafael <span>Mariano</span></a><a class="ig" href="https://instagram.com/rafaelmariano" rel="noopener">@rafaelmariano</a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="selo">Tour Histórias Fortes</span>
+    <h1>Agenda de entrevistas em São Paulo</h1>
+    <p>Estou em São Paulo capital gravando a nova temporada de entrevistas, em formato de tour. A entrevista é gratuita e vai ao ar em Collab no meu perfil. Escolha o melhor horário para você.</p>
+  </section>
+
+  <ol class="passos">
+    <li><div><b>Escolha um horário</b> da semana de 14 a 18 de dezembro.</div></li>
+    <li><div><b>Eu vou até você</b>: consultório, loja, escritório ou estúdio, em São Paulo capital.</div></li>
+    <li><div><b>Gravamos e publicamos em Collab</b>. O único combinado é você divulgar a entrevista nos seus stories.</div></li>
+  </ol>
+
+  <section id="agenda" aria-labelledby="t-hor">
+    <h2 id="t-hor">Horários disponíveis</h2>
+    <div id="slots"><p class="carregando">Carregando horários…</p></div>
+  </section>
+
+  <form id="f" hidden novalidate>
+    <p class="escolhido" id="escolhido"></p>
+    <label>Seu nome <input name="nome" autocomplete="name" required maxlength="80"></label>
+    <label>Seu Instagram <input name="instagram" placeholder="@seuperfil" required maxlength="40" autocapitalize="off"></label>
+    <label>WhatsApp com DDD <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="25"></label>
+    <label>Onde gravamos? <small>Bairro ou endereço em São Paulo (pode combinar depois)</small><input name="local" maxlength="160"></label>
+    <label>Quer adiantar algo da sua história? <small>Opcional</small><textarea name="obs" maxlength="400"></textarea></label>
+    <label class="hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>
+    <button type="submit" id="enviar">Confirmar horário</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="ok" id="ok" hidden tabindex="-1">
+    <h2>Horário reservado!</h2>
+    <p id="ok-txt"></p>
+    <p>Vou te chamar no WhatsApp para confirmar o endereço. Até lá!</p>
+  </div>
+</main>
+<footer><div class="wrap">Rafael Mariano · <a href="/">rafaelmariano.com.br</a></div></footer>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const box = $('#slots'), form = $('#f'), msg = $('#msg');
+  let escolhido = null;
+
+  function render(slots) {
+    const dias = {};
+    slots.forEach(s => (dias[s.rotulo] = dias[s.rotulo] || []).push(s));
+    const livres = slots.filter(s => s.livre).length;
+    if (!livres) { box.innerHTML = '<p>Os horários desta semana esgotaram. Me chama no Instagram que eu te encaixo na próxima.</p>'; return; }
+    box.innerHTML = '';
+    Object.entries(dias).forEach(([rot, arr]) => {
+      const d = document.createElement('div'); d.className = 'dia';
+      d.innerHTML = '<h3></h3><div class="horas"></div>'; d.querySelector('h3').textContent = rot;
+      arr.forEach(s => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'slot';
+        b.textContent = s.hora; b.disabled = !s.livre; b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', rot + ', ' + s.hora + (s.livre ? '' : ' (reservado)'));
+        b.addEventListener('click', () => {
+          box.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true'); escolhido = s;
+          $('#escolhido').innerHTML = 'Horário escolhido: <b></b>'; $('#escolhido b').textContent = rot + ' às ' + s.hora;
+          form.hidden = false; msg.textContent = ''; msg.className = 'msg';
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' }); form.nome.focus({ preventScroll: true });
+        });
+        d.querySelector('.horas').appendChild(b);
+      });
+      box.appendChild(d);
+    });
+  }
+
+  function carregar() {
+    return fetch('/api/agenda', { cache: 'no-store' }).then(r => r.json()).then(j => {
+      if (!j.slots) throw new Error(j.erro || 'erro'); render(j.slots);
+    }).catch(() => { box.innerHTML = '<p>Não consegui carregar a agenda. Atualize a página ou me chame no Instagram.</p>'; });
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!escolhido) { msg.textContent = 'Escolha um horário acima.'; msg.className = 'msg erro'; return; }
+    const dados = Object.fromEntries(new FormData(form)); dados.slot = escolhido.id;
+    if (!dados.nome.trim() || !dados.instagram.trim() || dados.whatsapp.replace(/\D/g, '').length < 10) {
+      msg.textContent = 'Preencha nome, Instagram e WhatsApp com DDD.'; msg.className = 'msg erro'; return;
+    }
+    const btn = $('#enviar'); btn.disabled = true; msg.textContent = 'Reservando…'; msg.className = 'msg';
+    fetch('/api/agenda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+      .then(r => r.json().then(j => ({ s: r.status, j })))
+      .then(({ s, j }) => {
+        if (j.ok) {
+          form.hidden = true; $('#agenda').hidden = true;
+          $('#ok-txt').textContent = 'Te espero ' + j.rotulo.toLowerCase().replace(',', ', dia') + ', às ' + j.hora + '.';
+          const ok = $('#ok'); ok.hidden = false; ok.focus();
+        } else {
+          msg.textContent = j.erro || 'Algo deu errado. Tente de novo.'; msg.className = 'msg erro';
+          if (s === 409) { escolhido = null; form.hidden = true; carregar(); }
+        }
+      })
+      .catch(() => { msg.textContent = 'Sem conexão. Tente de novo.'; msg.className = 'msg erro'; })
+      .finally(() => { btn.disabled = false; });
+  });
+
+  carregar();
+})();
+</script>
+</body>
+</html>
