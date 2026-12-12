@@ -15,7 +15,7 @@ export const TOUR = {
       ['2026-12-17', 'Quinta, 17/12'],
       ['2026-12-18', 'Sexta, 18/12'],
     ],
-    horas: ['10:00', '13:30', '15:30', '17:30'],
+    horas: ['09:00', '10:30', '12:00', '14:00', '15:30', '17:30'],
   },
   rj: { nome: 'Rio de Janeiro', cidade: 'Rio de Janeiro', aberta: false, prefixo: 'agenda/rj/', periodo: 'em breve', dias: [], horas: [] },
   mg: { nome: 'Minas Gerais', cidade: 'Minas Gerais', aberta: false, prefixo: 'agenda/mg/', periodo: 'em breve', dias: [], horas: [] },
