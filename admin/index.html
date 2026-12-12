@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Painel do Tour · Rafael Mariano</title>
+<style>
+:root{--bg:#000;--panel:#111;--panel2:#1b1b1b;--lime:#d4fc79;--text:#f5f5f2;--mute:#a3a39c;--line:#2a2a2a;--warn:#ffb86b;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{width:min(1200px,100% - 2rem);margin-inline:auto}
+header{border-bottom:1px solid var(--line);padding:1rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+h1{font-size:1.35rem}
+h2{font-size:1.1rem;margin:2rem 0 .75rem}
+.mute{color:var(--mute)}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-top:1.25rem}
+.cartao{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.cartao b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.funil{display:grid;gap:.4rem}
+.f-linha{display:grid;grid-template-columns:150px 1fr 110px;gap:.75rem;align-items:center}
+.f-bar{height:22px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.f-bar i{display:block;height:100%;background:var(--lime);border-radius:6px;min-width:2px}
+.f-num{font-variant-numeric:tabular-nums;text-align:right}
+.f-num small{color:var(--mute);margin-left:.35rem}
+.cidades{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+.cid{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.cid h3{font-size:1rem;margin-bottom:.25rem}
+.dia{margin-top:.75rem}
+.dia h4{font-size:.85rem;color:var(--mute);font-weight:600;margin-bottom:.35rem}
+.slot{display:grid;grid-template-columns:52px 1fr auto;gap:.5rem;align-items:start;padding:.45rem 0;border-top:1px solid var(--line)}
+.slot .h{font-weight:700;font-variant-numeric:tabular-nums}
+.slot.livre .q{color:var(--mute)}
+.slot.fora{background:rgba(255,184,107,.08)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.tag.warn{background:rgba(255,184,107,.15);color:var(--warn)}
+.tag.ok{background:rgba(212,252,121,.15);color:var(--lime)}
+button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.3rem .6rem;cursor:pointer}
+button:hover{border-color:var(--lime)}
+button.x{color:var(--bad);font-size:.8rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
+.filtros select,.filtros input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.tabela{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--panel)}
+td select,td input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.25rem .4rem;width:100%}
+td .perfil{color:var(--mute);font-size:.85rem;max-width:280px}
+td.salvo{box-shadow:inset 3px 0 var(--lime)}
+.login{max-width:420px;margin:15vh auto;text-align:center;display:grid;gap:1rem}
+.login a{display:inline-block;background:var(--lime);color:#000;font-weight:700;border-radius:10px;padding:.8rem 1.2rem;text-decoration:none}
+.acao{background:var(--panel);border:1px solid var(--lime);border-radius:12px;padding:1rem;margin-top:1rem}
+.acao ul{margin:.5rem 0 0 1.1rem}
+</style>
+</head>
+<body>
+<div class="login" id="login" hidden>
+  <h1>Painel do Tour</h1>
+  <p class="mute">Use o mesmo login do /vida.</p>
+  <p><a href="/api/admin?login=1">Entrar</a></p>
+</div>
+
+<div id="app" hidden>
+<header><div class="wrap"><h1>Painel do Tour Histórias Fortes</h1><span class="mute" id="atualizado"></span></div></header>
+<main class="wrap">
+  <div class="cartoes" id="cartoes"></div>
+
+  <div class="acao" id="acao" hidden></div>
+
+  <h2>Agenda por cidade</h2>
+  <div class="cidades" id="cidades"></div>
+
+  <h2>Funil</h2>
+  <p class="mute" style="margin-bottom:.75rem">Quantas pessoas chegaram até cada etapa (quem está numa etapa conta também nas anteriores). O % é em relação à etapa de cima.</p>
+  <div class="funil" id="funil"></div>
+
+  <h2>Leads</h2>
+  <div class="filtros">
+    <select id="f-etapa" aria-label="Etapa">
+      <option value="quentes">Quentes (respondeu em diante)</option>
+      <option value="">Todas as etapas</option>
+    </select>
+    <select id="f-reg" aria-label="Região">
+      <option value="">Todas as regiões</option><option>SP</option><option>RJ</option><option>MG</option><option value="outros">Outras</option><option value="?">Sem região</option>
+    </select>
+    <input id="f-busca" type="search" placeholder="Buscar @, nome, nicho…" aria-label="Buscar">
+    <span class="mute" id="f-cont"></span>
+    <button id="novo" type="button">+ Lead</button>
+  </div>
+  <div class="tabela"><table>
+    <thead><tr><th>Instagram</th><th>Quem é</th><th>Região</th><th>Rodada</th><th style="width:150px">Etapa</th><th style="width:150px">WhatsApp</th><th style="width:260px">Anotações</th></tr></thead>
+    <tbody id="linhas"></tbody>
+  </table></div>
+  <p class="mute" style="margin:1rem 0 3rem">Etapa e anotações salvam sozinhas ao mudar. A lista é atualizada pelo Claude a cada rodada; o que você marcar aqui não é desfeito por ele.</p>
+</main>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const NOMES = { abordado: 'Abordado', dm: 'DM enviada', respondeu: 'Respondeu', proposta: 'Proposta / conversa', link: 'Link da agenda', agendou: 'Agendou', gravou: 'Gravou', pagou: 'Pagou', perdido: 'Perdido' };
+  const ORDEM = ['abordado', 'dm', 'respondeu', 'proposta', 'link', 'agendou', 'gravou', 'pagou'];
+  const N = e => ORDEM.indexOf(e);
+  let D = null;
+  const norm = s => String(s || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '').toLowerCase();
+  const wa = n => { const d = String(n || '').replace(/\D/g, ''); return d ? 'https://wa.me/' + (d.length <= 11 ? '55' + d : d) : ''; };
+  const el = (tag, attrs = {}, ...filhos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } filhos.forEach(f => f && e.append(f)); return e; };
+
+  function etapaReal(l) {
+    if (l.etapa === 'perdido') return 'perdido';
+    const reservou = D.reservas.some(r => norm(r.instagram) === l.handle);
+    return reservou && N(l.etapa) < N('agendou') ? 'agendou' : l.etapa;
+  }
+
+  function carregar() {
+    return fetch('/api/admin', { cache: 'no-store' }).then(r => {
+      if (r.status === 401) { $('#login').hidden = false; $('#app').hidden = true; throw 0; }
+      return r.json();
+    }).then(j => { D = j; $('#login').hidden = true; $('#app').hidden = false; tudo(); }).catch(e => { if (e !== 0) alertar('Não consegui carregar o painel.'); });
+  }
+  function alertar(t) { $('#atualizado').textContent = t; }
+
+  function salvar(handle, campos, td) {
+    return fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'lead', handle, ...campos }) })
+      .then(r => r.json()).then(j => {
+        if (!j.ok) throw new Error(j.erro);
+        const i = D.leads.findIndex(l => l.handle === handle);
+        if (i >= 0) D.leads[i] = j.lead; else D.leads.unshift(j.lead);
+        if (td) { td.classList.add('salvo'); setTimeout(() => td.classList.remove('salvo'), 1200); }
+        cartoes(); funil(); acao();
+      }).catch(e => alertar('Erro ao salvar: ' + (e.message || '')));
+  }
+
+  function tudo() {
+    const at = D.atualizado ? new Date(D.atualizado) : null;
+    $('#atualizado').textContent = at ? 'Leads atualizados em ' + at.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    cartoes(); acao(); cidades(); funil(); tabela();
+  }
+
+  function cartoes() {
+    const sp = D.tour.find(t => t.id === 'sp');
+    const resSp = D.reservas.filter(r => r.pathname.startsWith(sp.prefixo) && sp.slots.some(s => r.pathname.endsWith(s.id + '.json')));
+    const quentes = D.leads.filter(l => N(etapaReal(l)) >= N('respondeu'));
+    const c = [
+      ['Reservas em SP', resSp.length + ' de ' + sp.slots.length],
+      ['Leads quentes', quentes.length],
+      ['Quentes em SP', quentes.filter(l => l.regiao === 'SP').length],
+      ['Lista de espera', D.espera.length],
+      ['Pagaram', D.leads.filter(l => l.etapa === 'pagou').length],
+    ];
+    const box = $('#cartoes'); box.innerHTML = '';
+    c.forEach(([t, v]) => box.append(el('div', { class: 'cartao' }, el('span', { class: 'mute', text: t }), el('b', { text: String(v) }))));
+  }
+
+  function acao() {
+    const sp = D.leads.filter(l => l.regiao === 'SP' && ['respondeu', 'proposta', 'link'].includes(etapaReal(l)));
+    const box = $('#acao');
+    if (!sp.length) { box.hidden = true; return; }
+    box.hidden = false; box.innerHTML = '';
+    box.append(el('b', { text: sp.length + ' leads quentes de SP ainda sem horário: ofereça quinta 17 ou sexta 18.' }));
+    const ul = el('ul');
+    sp.slice(0, 40).forEach(l => ul.append(el('li', {}, el('a', { href: 'https://instagram.com/' + l.handle, target: '_blank', rel: 'noopener', text: '@' + l.handle }), document.createTextNode(' · ' + NOMES[etapaReal(l)] + (l.whatsapp ? ' · ' : '')), l.whatsapp ? el('a', { href: wa(l.whatsapp), target: '_blank', rel: 'noopener', text: 'WhatsApp' }) : null)));
+    box.append(ul);
+  }
+
+  function cidades() {
+    const box = $('#cidades'); box.innerHTML = '';
+    D.tour.forEach(t => {
+      const res = D.reservas.filter(r => r.pathname.startsWith(t.prefixo));
+      const esp = D.espera.filter(e => e.pathname.startsWith('espera/' + t.id + '/'));
+      const c = el('section', { class: 'cid' }, el('h3', { text: t.nome }), el('span', { class: 'tag' + (t.aberta ? ' ok' : ''), text: t.aberta ? 'Aberta · ' + t.periodo : 'Em breve' }));
+      const porDia = {};
+      t.slots.forEach(s => (porDia[s.rotulo] = porDia[s.rotulo] || []).push(s));
+      Object.entries(porDia).forEach(([rot, arr]) => {
+        const d = el('div', { class: 'dia' }, el('h4', { text: rot }));
+        arr.forEach(s => { const r = res.find(x => x.pathname.endsWith('/' + s.id + '.json')); d.append(linhaSlot(s.hora, r)); });
+        c.append(d);
+      });
+      const fora = res.filter(r => !t.slots.some(s => r.pathname.endsWith('/' + s.id + '.json')));
+      if (fora.length) {
+        const d = el('div', { class: 'dia' }, el('h4', { text: 'Fora dos dias atuais: remarcar' }));
+        fora.forEach(r => d.append(linhaSlot(r.rotulo + ' ' + r.hora, r, true)));
+        c.append(d);
+      }
+      if (esp.length) {
+        const d = el('div', { class: 'dia' }, el('h4', { text: 'Lista de espera (' + esp.length + ')' }));
+        esp.forEach(e => d.append(el('div', { class: 'slot' }, el('span', { class: 'h', text: '·' }), pessoa(e), el('span'))));
+        c.append(d);
+      }
+      box.append(c);
+    });
+  }
+  function pessoa(r) {
+    const ig = norm(r.instagram);
+    const q = el('div', { class: 'q' }, el('b', { text: r.nome }), el('br'), el('a', { href: 'https://instagram.com/' + ig, target: '_blank', rel: 'noopener', text: '@' + ig }));
+    if (r.whatsapp) q.append(document.createTextNode(' · '), el('a', { href: wa(r.whatsapp), target: '_blank', rel: 'noopener', text: r.whatsapp }));
+    if (r.local) q.append(el('br'), el('span', { class: 'mute', text: r.local }));
+    if (r.obs) q.append(el('br'), el('span', { class: 'mute', text: '“' + r.obs + '”' }));
+    return q;
+  }
+  function linhaSlot(hora, r, fora) {
+    if (!r) return el('div', { class: 'slot livre' }, el('span', { class: 'h', text: hora }), el('span', { class: 'q', text: 'livre' }), el('span'));
+    const b = el('button', { class: 'x', type: 'button', text: 'Liberar', title: 'Apaga a reserva e libera o horário', onclick: () => {
+      if (!confirm('Liberar o horário de ' + r.nome + '? A reserva será apagada.')) return;
+      fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'cancelar', pathname: r.pathname }) })
+        .then(x => x.json()).then(j => { if (j.ok) carregar(); else alertar(j.erro); });
+    } });
+    return el('div', { class: 'slot' + (fora ? ' fora' : '') }, el('span', { class: 'h', text: hora }), pessoa(r), b);
+  }
+
+  function funil() {
+    const vivos = D.leads.filter(l => etapaReal(l) !== 'perdido');
+    const cont = ORDEM.map(e => vivos.filter(l => N(etapaReal(l)) >= N(e)).length);
+    const box = $('#funil'); box.innerHTML = '';
+    cont.forEach((n, i) => {
+      const pct = i ? (cont[i - 1] ? Math.round(n / cont[i - 1] * 100) : 0) : null;
+      const num = el('span', { class: 'f-num', text: String(n) });
+      if (pct !== null) num.append(el('small', { text: pct + '%' }));
+      const bar = el('div', { class: 'f-bar', role: 'img', 'aria-label': NOMES[ORDEM[i]] + ': ' + n }, el('i'));
+      bar.firstChild.style.width = (cont[0] ? n / cont[0] * 100 : 0) + '%';
+      box.append(el('div', { class: 'f-linha' }, el('span', { text: NOMES[ORDEM[i]] }), bar, num));
+    });
+    const perd = D.leads.length - vivos.length;
+    if (perd) box.append(el('p', { class: 'mute', text: perd + ' marcados como perdidos (fora do funil).' }));
+  }
+
+  function tabela() {
+    const fe = $('#f-etapa').value, fr = $('#f-reg').value, fb = $('#f-busca').value.trim().toLowerCase();
+    const lista = D.leads.filter(l => {
+      const e = etapaReal(l);
+      if (fe === 'quentes' && !(N(e) >= N('respondeu'))) return false;
+      if (fe && fe !== 'quentes' && e !== fe) return false;
+      if (fr === 'outros' && (['SP', 'RJ', 'MG', ''].includes(l.regiao))) return false;
+      if (fr === '?' && l.regiao) return false;
+      if (fr && !['outros', '?'].includes(fr) && l.regiao !== fr) return false;
+      if (fb && !(l.handle + ' ' + l.nome + ' ' + l.perfil + ' ' + (l.obs || '')).toLowerCase().includes(fb)) return false;
+      return true;
+    }).sort((a, b) => N(etapaReal(b)) - N(etapaReal(a)) || a.handle.localeCompare(b.handle));
+    $('#f-cont').textContent = lista.length + ' de ' + D.leads.length;
+    const tb = $('#linhas'); tb.innerHTML = '';
+    lista.forEach(l => {
+      const sel = el('select', { 'aria-label': 'Etapa de @' + l.handle });
+      [...ORDEM, 'perdido'].forEach(e => { const o = el('option', { value: e, text: NOMES[e] }); if (e === etapaReal(l)) o.selected = true; sel.append(o); });
+      const tdE = el('td', {}, sel);
+      sel.addEventListener('change', () => salvar(l.handle, { etapa: sel.value }, tdE));
+      const inW = el('input', { value: l.whatsapp || '', placeholder: '(11) 9…', 'aria-label': 'WhatsApp de @' + l.handle });
+      const tdW = el('td', {}, inW);
+      if (l.whatsapp) tdW.append(el('a', { href: wa(l.whatsapp), target: '_blank', rel: 'noopener', text: 'abrir' }));
+      inW.addEventListener('change', () => salvar(l.handle, { whatsapp: inW.value }, tdW));
+      const inR = el('input', { value: l.regiao || '', 'aria-label': 'Região de @' + l.handle, style: 'width:90px' });
+      const tdR = el('td', {}, inR);
+      inR.addEventListener('change', () => salvar(l.handle, { regiao: inR.value.trim().toUpperCase().length <= 2 ? inR.value.trim().toUpperCase() : inR.value.trim() }, tdR));
+      const inO = el('input', { value: l.obs || '', placeholder: 'anotação…', 'aria-label': 'Anotação de @' + l.handle });
+      const tdO = el('td', {}, inO);
+      inO.addEventListener('change', () => salvar(l.handle, { obs: inO.value }, tdO));
+      tb.append(el('tr', {},
+        el('td', {}, el('a', { href: 'https://instagram.com/' + l.handle, target: '_blank', rel: 'noopener', text: '@' + l.handle })),
+        el('td', {}, el('div', { text: l.nome || '' }), el('div', { class: 'perfil', text: [l.perfil, l.seguidores].filter(Boolean).join(' · ') })),
+        tdR, el('td', { class: 'mute', text: l.rodada || '' }), tdE, tdW, tdO));
+    });
+  }
+
+  [...ORDEM, 'perdido'].forEach(e => $('#f-etapa').append(el('option', { value: e, text: NOMES[e] })));
+  ['#f-etapa', '#f-reg'].forEach(s => $(s).addEventListener('change', tabela));
+  $('#f-busca').addEventListener('input', tabela);
+  $('#novo').addEventListener('click', () => {
+    const h = prompt('Instagram do lead (sem @):'); if (!h) return;
+    salvar(norm(h), { etapa: 'respondeu' }).then(() => { $('#f-busca').value = norm(h); tabela(); });
+  });
+
+  carregar();
+})();
+</script>
+</body>
+</html>

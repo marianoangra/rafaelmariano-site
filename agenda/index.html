@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Agenda de entrevistas · Rafael Mariano</title>
 <meta property="og:title" content="Agenda de entrevistas · Rafael Mariano">
-<meta property="og:description" content="Tour Histórias Fortes em São Paulo. Escolha o seu horário.">
+<meta property="og:description" content="Tour Histórias Fortes: entrevistas gratuitas em São Paulo, Rio e Minas. Escolha o seu horário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -60,6 +60,11 @@ button[type=submit]:disabled{opacity:.5;cursor:wait}
 .ok{background:var(--panel);border:1px solid var(--lime);border-radius:16px;padding:1.5rem;margin:2rem 0 3rem}
 .ok h2{color:var(--lime)}
 .carregando{color:var(--mute)}
+.cidades{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.cid{font:600 .95rem "DM Sans",sans-serif;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+.cid small{color:var(--mute);font-weight:400;margin-left:.35rem}
+.cid[aria-pressed="true"]{background:var(--lime);color:#000;border-color:var(--lime)}
+.cid[aria-pressed="true"] small{color:#000}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;padding:1.5rem 0 2.5rem}
 </style>
 </head>
@@ -68,13 +73,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;paddin
 <main class="wrap">
   <section class="hero">
     <span class="selo">Tour Histórias Fortes</span>
-    <h1>Agenda de entrevistas em São Paulo</h1>
-    <p>Estou em São Paulo capital gravando a nova temporada de entrevistas, em formato de tour. A entrevista é gratuita e vai ao ar em Collab no meu perfil. Escolha o melhor horário para você.</p>
+    <h1 id="titulo">Agenda de entrevistas</h1>
+    <p id="intro">Estou gravando a nova temporada de entrevistas em formato de tour, cidade por cidade. A entrevista é gratuita e vai ao ar em Collab no meu perfil.</p>
+    <div class="cidades" id="cidades" role="group" aria-label="Cidades do tour"></div>
   </section>
 
   <ol class="passos">
-    <li><div><b>Escolha um horário</b> da semana de 14 a 18 de dezembro.</div></li>
-    <li><div><b>Eu vou até você</b>: consultório, loja, escritório ou estúdio, em São Paulo capital.</div></li>
+    <li><div><b>Escolha um horário</b> <span id="p-periodo"></span>.</div></li>
+    <li><div><b>Eu vou até você</b>: consultório, loja, escritório ou estúdio, em <span class="p-cidade">São Paulo capital</span>.</div></li>
     <li><div><b>Gravamos e publicamos em Collab</b>. O único combinado é você divulgar a entrevista nos seus stories.</div></li>
   </ol>
 
@@ -88,17 +94,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;paddin
     <label>Seu nome <input name="nome" autocomplete="name" required maxlength="80"></label>
     <label>Seu Instagram <input name="instagram" placeholder="@seuperfil" required maxlength="40" autocapitalize="off"></label>
     <label>WhatsApp com DDD <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="25"></label>
-    <label>Onde gravamos? <small>Bairro ou endereço em São Paulo (pode combinar depois)</small><input name="local" maxlength="160"></label>
-    <label>Quer adiantar algo da sua história? <small>Opcional</small><textarea name="obs" maxlength="400"></textarea></label>
+    <label><span id="l-local">Onde gravamos?</span> <small id="l-local-dica">Bairro ou endereço (pode combinar depois)</small><input name="local" maxlength="160"></label>
+    <label id="l-obs">Quer adiantar algo da sua história? <small>Opcional</small><textarea name="obs" maxlength="400"></textarea></label>
     <label class="hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>
     <button type="submit" id="enviar">Confirmar horário</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
 
   <div class="ok" id="ok" hidden tabindex="-1">
-    <h2>Horário reservado!</h2>
+    <h2 id="ok-tit">Horário reservado!</h2>
     <p id="ok-txt"></p>
-    <p>Vou te chamar no WhatsApp para confirmar o endereço. Até lá!</p>
+    <p id="ok-fim">Vou te chamar no WhatsApp para confirmar o endereço. Até lá!</p>
   </div>
 </main>
 <footer><div class="wrap">Rafael Mariano · <a href="/">rafaelmariano.com.br</a></div></footer>
@@ -106,13 +112,47 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;paddin
 (() => {
   const $ = s => document.querySelector(s);
   const box = $('#slots'), form = $('#f'), msg = $('#msg');
-  let escolhido = null;
+  let escolhido = null, cidade = new URLSearchParams(location.search).get('cidade') || '', info = null;
 
-  function render(slots) {
-    const dias = {};
+  function cabecalho(j) {
+    info = j; cidade = j.atual;
+    const nome = j.cidades.find(c => c.id === j.atual).nome;
+    $('#titulo').textContent = 'Agenda de entrevistas · ' + nome;
+    document.title = 'Agenda de entrevistas · ' + nome + ' · Rafael Mariano';
+    $('#p-periodo').textContent = j.aberta ? 'em ' + j.cidade + ', ' + j.periodo : '(a agenda abre em breve)';
+    document.querySelectorAll('.p-cidade').forEach(e => e.textContent = j.cidade);
+    const cb = $('#cidades'); cb.innerHTML = '';
+    j.cidades.forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cid';
+      b.setAttribute('aria-pressed', String(c.id === j.atual));
+      b.textContent = c.nome; const sm = document.createElement('small'); sm.textContent = c.aberta ? c.periodo : 'em breve'; b.appendChild(sm);
+      b.addEventListener('click', () => { if (c.id !== cidade) { history.replaceState(null, '', '?cidade=' + c.id); carregar(c.id); } });
+      cb.appendChild(b);
+    });
+    $('#t-hor').textContent = j.aberta ? 'Horários disponíveis' : 'Lista de espera';
+    $('#l-local').textContent = j.aberta ? 'Onde gravamos?' : 'Sua cidade';
+    $('#l-local-dica').textContent = j.aberta ? 'Bairro ou endereço (pode combinar depois)' : 'Para eu montar o roteiro';
+    $('#l-obs').hidden = !j.aberta;
+    $('#enviar').textContent = j.aberta ? 'Confirmar horário' : 'Quero entrar na lista';
+  }
+
+  function abrirForm() {
+    form.hidden = false; msg.textContent = ''; msg.className = 'msg';
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' }); form.nome.focus({ preventScroll: true });
+  }
+
+  function render(j) {
+    escolhido = null; form.hidden = true; $('#agenda').hidden = false; $('#ok').hidden = true;
+    if (!j.aberta) {
+      box.innerHTML = '<p>Ainda estou fechando as datas de <b></b>. Deixe seu contato que eu te aviso primeiro quando a agenda abrir.</p>';
+      box.querySelector('b').textContent = j.cidades.find(c => c.id === j.atual).nome;
+      $('#escolhido').textContent = '';
+      form.hidden = false; msg.textContent = ''; msg.className = 'msg';
+      return;
+    }
+    const slots = j.slots, dias = {};
     slots.forEach(s => (dias[s.rotulo] = dias[s.rotulo] || []).push(s));
-    const livres = slots.filter(s => s.livre).length;
-    if (!livres) { box.innerHTML = '<p>Os horários desta semana esgotaram. Me chama no Instagram que eu te encaixo na próxima.</p>'; return; }
+    if (!slots.some(s => s.livre)) { box.innerHTML = '<p>Os horários desta cidade esgotaram. Me chama no Instagram que eu te encaixo na próxima passagem.</p>'; return; }
     box.innerHTML = '';
     Object.entries(dias).forEach(([rot, arr]) => {
       const d = document.createElement('div'); d.className = 'dia';
@@ -125,8 +165,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;paddin
           box.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
           b.setAttribute('aria-pressed', 'true'); escolhido = s;
           $('#escolhido').innerHTML = 'Horário escolhido: <b></b>'; $('#escolhido b').textContent = rot + ' às ' + s.hora;
-          form.hidden = false; msg.textContent = ''; msg.className = 'msg';
-          form.scrollIntoView({ behavior: 'smooth', block: 'start' }); form.nome.focus({ preventScroll: true });
+          abrirForm();
         });
         d.querySelector('.horas').appendChild(b);
       });
@@ -134,37 +173,48 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;paddin
     });
   }
 
-  function carregar() {
-    return fetch('/api/agenda', { cache: 'no-store' }).then(r => r.json()).then(j => {
-      if (!j.slots) throw new Error(j.erro || 'erro'); render(j.slots);
+  function carregar(c) {
+    box.innerHTML = '<p class="carregando">Carregando horários…</p>';
+    return fetch('/api/agenda' + (c ? '?cidade=' + encodeURIComponent(c) : ''), { cache: 'no-store' }).then(r => r.json()).then(j => {
+      if (!j.cidades) throw new Error(j.erro || 'erro'); cabecalho(j); render(j);
     }).catch(() => { box.innerHTML = '<p>Não consegui carregar a agenda. Atualize a página ou me chame no Instagram.</p>'; });
   }
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!escolhido) { msg.textContent = 'Escolha um horário acima.'; msg.className = 'msg erro'; return; }
-    const dados = Object.fromEntries(new FormData(form)); dados.slot = escolhido.id;
+    const espera = info && !info.aberta;
+    if (!espera && !escolhido) { msg.textContent = 'Escolha um horário acima.'; msg.className = 'msg erro'; return; }
+    const dados = Object.fromEntries(new FormData(form)); dados.cidade = cidade;
+    if (espera) dados.espera = 1; else dados.slot = escolhido.id;
     if (!dados.nome.trim() || !dados.instagram.trim() || dados.whatsapp.replace(/\D/g, '').length < 10) {
       msg.textContent = 'Preencha nome, Instagram e WhatsApp com DDD.'; msg.className = 'msg erro'; return;
     }
-    const btn = $('#enviar'); btn.disabled = true; msg.textContent = 'Reservando…'; msg.className = 'msg';
+    const btn = $('#enviar'); btn.disabled = true; msg.textContent = 'Enviando…'; msg.className = 'msg';
     fetch('/api/agenda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
       .then(r => r.json().then(j => ({ s: r.status, j })))
       .then(({ s, j }) => {
         if (j.ok) {
           form.hidden = true; $('#agenda').hidden = true;
-          $('#ok-txt').textContent = 'Te espero ' + j.rotulo.toLowerCase().replace(',', ', dia') + ', às ' + j.hora + '.';
+          if (j.espera) {
+            $('#ok-tit').textContent = 'Você está na lista!';
+            $('#ok-txt').textContent = 'Assim que a agenda de ' + j.nome + ' abrir, te aviso primeiro.';
+            $('#ok-fim').textContent = 'Obrigado!';
+          } else {
+            $('#ok-tit').textContent = 'Horário reservado!';
+            $('#ok-txt').textContent = 'Te espero ' + j.rotulo.toLowerCase().replace(',', ', dia') + ', às ' + j.hora + '.';
+            $('#ok-fim').textContent = 'Vou te chamar no WhatsApp para confirmar o endereço. Até lá!';
+          }
           const ok = $('#ok'); ok.hidden = false; ok.focus();
         } else {
           msg.textContent = j.erro || 'Algo deu errado. Tente de novo.'; msg.className = 'msg erro';
-          if (s === 409) { escolhido = null; form.hidden = true; carregar(); }
+          if (s === 409) carregar(cidade);
         }
       })
       .catch(() => { msg.textContent = 'Sem conexão. Tente de novo.'; msg.className = 'msg erro'; })
       .finally(() => { btn.disabled = false; });
   });
 
-  carregar();
+  carregar(cidade);
 })();
 </script>
 </body>
