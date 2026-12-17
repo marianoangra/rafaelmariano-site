@@ -8,9 +8,11 @@ export const TOUR = {
   sp: {
     nome: 'São Paulo',
     cidade: 'São Paulo (capital)',
-    aberta: true,
+    // 17/12/2026: fechada — voo cancelado pelas chuvas; reservas de 17 e 18/12 seguem no Blob/admin.
+    // Para reabrir com datas novas: troque `dias`, `periodo` e volte `aberta` para true.
+    aberta: false,
     prefixo: 'agenda/2026-12-14/',
-    periodo: '17 e 18 de dezembro',
+    periodo: 'em breve',
     dias: [
       ['2026-12-17', 'Quinta, 17/12'],
       ['2026-12-18', 'Sexta, 18/12'],
