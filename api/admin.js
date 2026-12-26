@@ -5,7 +5,7 @@
 // POST /api/admin { acao: 'lead', handle, novo?, etapa?, obs?, whatsapp?, cidade?, regiao?, nome?, gravacao?, chamadoEm? } -> cria/atualiza um lead
 // POST /api/admin { acao: 'importar', leads: [...] }  -> junta uma lista sem desfazer o que foi marcado no painel
 // POST /api/admin { acao: 'cancelar', pathname }      -> apaga uma reserva
-import { put, list, get, del, BlobPreconditionFailedError } from '@vercel/blob';
+import { put, list, get, del, head, BlobNotFoundError, BlobPreconditionFailedError } from '@vercel/blob';
 import { TOUR, ORDEM, slotsDe, json, autorizado, negar, lerCorpo, limpa } from './_tour.js';
 
 const LEADS = 'admin/leads.json';
@@ -15,12 +15,13 @@ const HANDLE = /^[a-z0-9._]{2,30}$/;
 const TEXTOS = [['nome', 80], ['perfil', 200], ['seguidores', 12], ['cidade', 60], ['regiao', 40], ['rodada', 30]];
 
 // Lê sempre da origem (sem cache): o painel grava e relê em seguida.
-async function lerBlob(pathname) {
+async function lerJson(pathname) {
   const r = await get(pathname, { access: 'private', useCache: false });
   if (!r || r.statusCode !== 200) return null;
-  return { dado: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag };
+  return JSON.parse(await new Response(r.stream).text());
 }
-const lerJson = async pathname => { const r = await lerBlob(pathname); return r && r.dado; };
+// A versão vem do head(): o etag do get() muda quando a resposta chega comprimida e nunca bate no ifMatch.
+const versao = pathname => head(pathname).then(h => h.etag, e => { if (e instanceof BlobNotFoundError) return null; throw e; });
 
 // Telefone do Brasil vira "(11) 99999-9999"; de fora precisa do "+". Qualquer outra coisa volta vazia.
 export function telefone(v) {
@@ -36,11 +37,12 @@ export function telefone(v) {
 // Lê, altera e grava; se outra gravação entrou no meio (etag mudou), relê e tenta de novo.
 async function alterarLeads(mudar) {
   for (let i = 0; ; i++) {
-    const atual = await lerBlob(LEADS);
-    const base = (atual && atual.dado) || { leads: [] };
+    const etag = await versao(LEADS); // antes da leitura: se algo mudar depois disso, o ifMatch barra
+    const base = etag ? await lerJson(LEADS) : { leads: [] };
+    if (!base) throw new Error('Lista de leads ilegível.');
     const saida = mudar(base);
     try {
-      await put(LEADS, JSON.stringify(base), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', ...(atual ? { ifMatch: atual.etag } : {}) });
+      await put(LEADS, JSON.stringify(base), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', ...(etag ? { ifMatch: etag } : {}) });
       return saida;
     } catch (e) {
       if (!(e instanceof BlobPreconditionFailedError) || i >= 3) throw e;
@@ -77,6 +79,11 @@ async function todos(prefix) {
 }
 
 export default async function handler(req, res) {
+  try { return await atender(req, res); }
+  catch (e) { console.error('admin', e); return json(res, 500, { erro: 'O servidor não conseguiu concluir (' + (e.name || 'erro') + '). Tente de novo.' }); }
+}
+
+async function atender(req, res) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return json(res, 503, { erro: 'Blob não configurado.' });
   if (!autorizado(req)) return negar(res);
 
