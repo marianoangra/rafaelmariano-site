@@ -205,8 +205,8 @@ textarea{min-height:5.5rem;resize:vertical}
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const NOMES = { abordado: 'Só aquecido', dm: 'DM enviada', respondeu: 'Respondeu', proposta: 'Recebeu proposta', link: 'Recebeu a agenda', topou: 'Topou gravar', agendou: 'Agendou', gravou: 'Gravou', pagou: 'Pagou', perdido: 'Perdido' };
-  const ORDEM = ['abordado', 'dm', 'respondeu', 'proposta', 'link', 'topou', 'agendou', 'gravou', 'pagou'];
+  const NOMES = { abordado: 'Só aquecido', dm: 'DM enviada', respondeu: 'Respondeu', proposta: 'Recebeu proposta', link: 'Recebeu a agenda', topou: 'Topou gravar', agendou: 'Agendou', gravou: 'Entrevista feita', perdido: 'Perdido' };
+  const ORDEM = ['abordado', 'dm', 'respondeu', 'proposta', 'link', 'topou', 'agendou', 'gravou'];
   const N = e => ORDEM.indexOf(e);
   const PADRAO = 'Oi, {nome}! Aqui é o Rafael Mariano. Você topou gravar a entrevista comigo e estou organizando as próximas datas{cidade}. Quais dias da semana e horários costumam ser melhores pra você?';
   let D = null, L = [], cidade = null, limite = 60, atual = null;
@@ -379,14 +379,14 @@ textarea{min-height:5.5rem;resize:vertical}
     const vivos = L.filter(l => l.etapa !== 'perdido'), c = e => vivos.filter(l => N(l.etapa) >= N(e)).length;
     const box = $('#funil'); box.innerHTML = '';
     box.append(el('h2', { class: 'resumo', text: 'Até onde cada pessoa chegou', style: 'margin-bottom:1.25rem' }));
-    const passos = [['abordado', 'Abordadas'], ['dm', 'Receberam DM'], ['respondeu', 'Responderam'], ['topou', 'Toparam gravar'], ['agendou', 'Agendaram'], ['gravou', 'Gravaram'], ['pagou', 'Pagaram']];
+    const passos = [['abordado', 'Abordadas'], ['dm', 'Receberam DM'], ['respondeu', 'Responderam'], ['topou', 'Toparam gravar'], ['agendou', 'Agendaram'], ['gravou', 'Entrevista feita']];
     const tot = c('abordado') || 1;
     passos.forEach(([e, t]) => { const i = el('i'); i.style.width = c(e) / tot * 100 + '%'; box.append(el('div', { class: 'f' + (e === 'topou' ? ' alvo' : '') }, el('span', { text: t }), el('div', { 'aria-hidden': 'true' }, i), el('b', { text: c(e) }))); });
     const pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '0%';
     box.append(el('div', { class: 'taxas' },
       el('p', { text: `De quem recebeu DM, ${pc(c('respondeu'), c('dm'))} respondeu.` }),
       el('p', { text: `De quem respondeu, ${pc(c('topou'), c('respondeu'))} topou gravar.` }),
-      el('p', { class: 'mute', text: 'Cada linha inclui quem passou para as etapas seguintes. Quem pagou aparece também em gravaram.' + (L.length > vivos.length ? ' Fora da conta: ' + plural(L.length - vivos.length, 'pessoa perdida.', 'pessoas perdidas.') : '') })));
+      el('p', { class: 'mute', text: 'Cada linha inclui quem passou para as etapas seguintes.' + (L.length > vivos.length ? ' Fora da conta: ' + plural(L.length - vivos.length, 'pessoa perdida.', 'pessoas perdidas.') : '') })));
   }
 
   // Ficha da pessoa
