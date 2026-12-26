@@ -7,273 +7,457 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Painel do Tour · Rafael Mariano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--panel:#111;--panel2:#1b1b1b;--lime:#d4fc79;--text:#f5f5f2;--mute:#a3a39c;--line:#2a2a2a;--warn:#ffb86b;--bad:#ff8a80;color-scheme:dark}
+:root{--bg:#000;--sup:#161614;--sup2:#23231f;--lime:#d4fc79;--text:#f5f5f2;--mute:#b0b0a8;--line:#33332e;--campo:#6f6f67;--warn:#ffc27d;--bad:#ff9d94;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--text);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-a{color:var(--lime)}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Poppins,"DM Sans",sans-serif;letter-spacing:-.015em;line-height:1.2}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.wrap{width:min(1200px,100% - 2rem);margin-inline:auto}
-header{border-bottom:1px solid var(--line);padding:1rem 0}
-header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
-h1{font-size:1.35rem}
-h2{font-size:1.1rem;margin:2rem 0 .75rem}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
 .mute{color:var(--mute)}
-.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-top:1.25rem}
-.cartao{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
-.cartao b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
-.funil{display:grid;gap:.4rem}
-.f-linha{display:grid;grid-template-columns:150px 1fr 110px;gap:.75rem;align-items:center}
-.f-bar{height:22px;background:var(--panel2);border-radius:6px;overflow:hidden}
-.f-bar i{display:block;height:100%;background:var(--lime);border-radius:6px;min-width:2px}
-.f-num{font-variant-numeric:tabular-nums;text-align:right}
-.f-num small{color:var(--mute);margin-left:.35rem}
-.cidades{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
-.cid{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}
-.cid h3{font-size:1rem;margin-bottom:.25rem}
-.dia{margin-top:.75rem}
-.dia h4{font-size:.85rem;color:var(--mute);font-weight:600;margin-bottom:.35rem}
-.slot{display:grid;grid-template-columns:52px 1fr auto;gap:.5rem;align-items:start;padding:.45rem 0;border-top:1px solid var(--line)}
-.slot .h{font-weight:700;font-variant-numeric:tabular-nums}
-.slot.livre .q{color:var(--mute)}
-.slot.fora{background:rgba(255,184,107,.08)}
-.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;background:var(--panel2);color:var(--mute);white-space:nowrap}
-.tag.warn{background:rgba(255,184,107,.15);color:var(--warn)}
-.tag.ok{background:rgba(212,252,121,.15);color:var(--lime)}
-button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.3rem .6rem;cursor:pointer}
-button:hover{border-color:var(--lime)}
-button.x{color:var(--bad);font-size:.8rem}
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
-.filtros select,.filtros input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
-.tabela{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:900px}
-th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:.8rem;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--panel)}
-td select,td input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.25rem .4rem;width:100%}
-td .perfil{color:var(--mute);font-size:.85rem;max-width:280px}
-td.salvo{box-shadow:inset 3px 0 var(--lime)}
-.login{max-width:420px;margin:15vh auto;text-align:center;display:grid;gap:1rem}
-.login a{display:inline-block;background:var(--lime);color:#000;font-weight:700;border-radius:10px;padding:.8rem 1.2rem;text-decoration:none}
-.acao{background:var(--panel);border:1px solid var(--lime);border-radius:12px;padding:1rem;margin-top:1rem}
-.acao ul{margin:.5rem 0 0 1.1rem}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.75rem;padding:.4rem 1rem;border:1px solid var(--campo);border-radius:999px;background:none;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--sup2)}
+.btn.zap{background:var(--lime);border-color:var(--lime);color:#000;font-weight:700}
+.btn.zap:hover{background:#e3ffa0}
+.btn.perigo{color:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+.topo{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap;padding-block:.6rem 0}
+.topo h1{font-size:1.1rem}
+.abas{display:flex;gap:1.25rem;order:3;width:100%;overflow-x:auto}
+.abas a{padding:.65rem 0;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.abas a[aria-current]{color:var(--text);border-color:var(--lime);font-weight:700}
+.ferr{margin-left:auto;display:flex;gap:.5rem}
+@media(min-width:820px){.topo .wrap{padding-block:0;min-height:4rem}.abas{order:0;width:auto}.abas a{padding:1.2rem 0}}
+main{padding:1.75rem 0 6rem}
+
+.resumo{font:600 clamp(1.35rem,4.6vw,2rem)/1.25 Poppins,sans-serif;letter-spacing:-.02em;max-width:36ch;text-wrap:balance}
+/* A rota: cada cidade é uma parada; o ponto cresce com o número de pessoas */
+.rota{display:flex;overflow-x:auto;margin:1.5rem 0 1.25rem;padding:.25rem 0 .5rem;list-style:none;scrollbar-width:thin}
+.rota li{flex:1 0 auto;position:relative}
+.rota li::before{content:"";position:absolute;top:27px;left:0;right:0;border-top:2px solid var(--line)}
+.rota li:first-child::before{left:50%}
+.rota li:last-child::before{right:50%}
+.parada{position:relative;display:grid;justify-items:center;width:100%;min-width:6.4rem;padding:0 .5rem .4rem;background:none;border:0;border-radius:12px;cursor:pointer;font-size:.9rem;line-height:1.25;color:var(--mute)}
+.parada i{display:grid;place-items:center;height:54px;font-style:normal}
+.parada i b{display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:var(--sup2);border:2px solid var(--campo);color:var(--text);font:700 .95rem Poppins,sans-serif}
+.parada:hover{color:var(--text)}
+.parada[aria-pressed=true]{color:var(--text);font-weight:700}
+.parada[aria-pressed=true] i b{background:var(--lime);border-color:var(--lime);color:#000}
+
+@media(min-width:820px){.rota{flex-wrap:wrap;overflow:visible;row-gap:.6rem}.rota li{flex:0 0 auto}}
+
+.filtros{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+input,select,textarea{background:var(--sup);border:1px solid var(--campo);border-radius:10px;min-height:2.75rem;padding:.45rem .75rem}
+input[type=search]{flex:1 1 220px;max-width:360px}
+input[type=checkbox]{min-height:0;width:1.25rem;height:1.25rem;accent-color:var(--lime);flex:none}
+.cont{margin-left:auto}
+
+.grupo{margin-top:2rem}
+.grupo h2{font-size:1.2rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.grupo h2 span{color:var(--mute);font-weight:600;margin-left:.35rem}
+.p{display:grid;gap:.35rem .9rem;grid-template-columns:1fr auto;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.quem{min-width:0}
+.nome{background:none;border:0;padding:.15rem 0;font-weight:700;font-size:1.05rem;text-align:left;cursor:pointer}
+.nome:hover{text-decoration:underline}
+.sub{color:var(--mute);font-size:.93rem;overflow-wrap:anywhere}
+.nota{color:var(--warn);font-size:.93rem}
+.dia{color:var(--lime);font-weight:700;font-size:.93rem}
+.acoes{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.ja{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;color:var(--mute);cursor:pointer;font-size:.95rem}
+.p .acoes{grid-column:1/-1}
+.p .btn.editar{grid-column:2;grid-row:1}
+@media(min-width:820px){
+  .p{grid-template-columns:minmax(0,1fr) 10rem 10rem 8rem}
+  .p .acoes{grid-column:auto}
+  .p .btn.editar{grid-column:auto;grid-row:auto}
+  .p .acoes .btn{width:100%}
+}
+.etq{font-size:.9rem;color:var(--mute)}
+.vazio{padding:2.5rem 0;color:var(--mute);max-width:52ch}
+.mais{margin-top:1.25rem}
+
+.cid{border-top:1px solid var(--line);padding:1.25rem 0 1.75rem}
+.cid>h2{font-size:1.25rem}
+.cid h3{font-size:1rem;margin:1.25rem 0 .25rem}
+.vaga{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:.9rem;align-items:start;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.vaga>time{font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.vaga{grid-template-columns:1fr auto}.vaga>time{grid-column:1/-1}}
+
+.f{display:grid;grid-template-columns:9.5rem 1fr 4rem;gap:.9rem;align-items:center;padding:.35rem 0}
+.f div{height:1.6rem;background:var(--sup)}
+.f div i{display:block;height:100%;min-width:2px;background:var(--campo)}
+.f.alvo div i{background:var(--lime)}
+.f b{text-align:right;font-variant-numeric:tabular-nums}
+.taxas{margin-top:1.5rem;display:grid;gap:.4rem;max-width:62ch}
+
+dialog{color:var(--text);background:var(--sup);border:0;padding:0;margin:0 0 0 auto;width:min(460px,100%);max-width:none;height:100dvh;max-height:none;overflow-y:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog form{display:grid;gap:1rem;padding:1.25rem 1.25rem 0;min-height:100%;align-content:start;grid-template-rows:auto;}
+dialog h2{font-size:1.3rem;overflow-wrap:anywhere}
+dialog input,dialog select,dialog textarea{background:var(--bg);width:100%}
+textarea{min-height:5.5rem;resize:vertical}
+.cab{display:flex;justify-content:space-between;gap:1rem;align-items:start}
+.campo{display:grid;gap:.3rem}
+.campo>span{font-weight:500}
+.campo small{color:var(--mute)}
+.dois{display:grid;grid-template-columns:2fr 1fr;gap:.75rem}
+.disse{background:var(--sup2);border-radius:12px;padding:.8rem 1rem;font-size:.95rem;white-space:pre-line}
+.rod{position:sticky;bottom:0;display:flex;gap:.6rem;background:var(--sup);padding:.9rem 0 1.1rem;border-top:1px solid var(--line)}
+.erro{color:var(--bad);font-weight:500}
+#aviso{position:fixed;left:50%;bottom:1.25rem;translate:-50% 0;z-index:9;background:var(--text);color:#000;font-weight:500;border-radius:12px;padding:.7rem 1.1rem;width:max-content;max-width:calc(100% - 2rem)}
+#aviso.ruim{background:var(--bad)}
+#aviso:empty{display:none}
+.login{width:min(360px,100% - 2rem);margin:18vh auto;display:grid;gap:1rem;justify-items:start}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:abre .18s ease-out}@keyframes abre{from{translate:24px 0;opacity:.4}}}
 </style>
 </head>
 <body>
 <div class="login" id="login" hidden>
   <h1>Painel do Tour</h1>
-  <p class="mute">Use o mesmo login do /vida.</p>
-  <p><a href="/api/admin?login=1">Entrar</a></p>
+  <p class="mute">Entre com o mesmo usuário e senha do /vida.</p>
+  <a class="btn zap" href="/api/admin?login=1">Entrar</a>
 </div>
+<p class="wrap mute" id="carregando" style="padding-top:18vh">Carregando o painel…</p>
 
 <div id="app" hidden>
-<header><div class="wrap"><h1>Painel do Tour Histórias Fortes</h1><span class="mute" id="atualizado"></span></div></header>
+<header class="topo"><div class="wrap">
+  <h1>Painel do Tour</h1>
+  <nav class="abas" aria-label="Partes do painel">
+    <a href="#confirmados">Confirmados</a><a href="#todos">Todos</a><a href="#agenda">Agenda</a><a href="#funil">Funil</a>
+  </nav>
+  <div class="ferr"><button class="btn" id="novo" type="button">Novo lead</button></div>
+</div></header>
+
 <main class="wrap">
-  <div class="cartoes" id="cartoes"></div>
+  <section id="v-confirmados" hidden>
+    <h2 class="resumo" id="resumo"></h2>
+    <ul class="rota" id="rota" aria-label="Filtrar por cidade"></ul>
+    <div class="filtros">
+      <input id="c-busca" type="search" placeholder="Buscar nome ou @" aria-label="Buscar entre os confirmados">
+      <select id="c-ver" aria-label="Mostrar">
+        <option value="">Todas as pessoas</option>
+        <option value="chamar">Falta chamar</option>
+        <option value="chamados">Já chamei</option>
+        <option value="semtel">Sem telefone</option>
+        <option value="comdia">Com dia marcado</option>
+      </select>
+      <button class="btn" id="msg" type="button">Editar mensagem</button>
+      <button class="btn" id="baixar" type="button">Baixar planilha</button>
+    </div>
+    <div id="lista"></div>
+  </section>
 
-  <div class="acao" id="acao" hidden></div>
+  <section id="v-todos" hidden>
+    <div class="filtros">
+      <input id="t-busca" type="search" placeholder="Buscar nome, @, cidade ou profissão" aria-label="Buscar em todos os leads">
+      <select id="t-etapa" aria-label="Etapa"><option value="">Todas as etapas</option><option value="conversa">Em conversa</option></select>
+      <select id="t-reg" aria-label="Estado"><option value="">Todos os estados</option><option>SP</option><option>RJ</option><option>MG</option><option value="outros">Outros</option><option value="?">Sem estado</option></select>
+      <button class="btn" id="importar" type="button">Importar lista</button>
+      <input id="arquivo" type="file" accept=".json,application/json" hidden aria-label="Arquivo da lista de leads">
+      <span class="mute cont" id="t-cont" role="status"></span>
+    </div>
+    <div id="t-lista"></div>
+    <button class="btn mais" id="t-mais" type="button">Mostrar mais</button>
+  </section>
 
-  <h2>Agenda por cidade</h2>
-  <div class="cidades" id="cidades"></div>
-
-  <h2>Funil</h2>
-  <p class="mute" style="margin-bottom:.75rem">Quantas pessoas chegaram até cada etapa (quem está numa etapa conta também nas anteriores). O % é em relação à etapa de cima.</p>
-  <div class="funil" id="funil"></div>
-
-  <h2>Leads</h2>
-  <div class="filtros">
-    <select id="f-etapa" aria-label="Etapa">
-      <option value="quentes">Quentes (respondeu em diante)</option>
-      <option value="">Todas as etapas</option>
-    </select>
-    <select id="f-reg" aria-label="Região">
-      <option value="">Todas as regiões</option><option>SP</option><option>RJ</option><option>MG</option><option value="outros">Outras</option><option value="?">Sem região</option>
-    </select>
-    <input id="f-busca" type="search" placeholder="Buscar @, nome, nicho…" aria-label="Buscar">
-    <span class="mute" id="f-cont"></span>
-    <button id="novo" type="button">+ Lead</button>
-  </div>
-  <div class="tabela"><table>
-    <thead><tr><th>Instagram</th><th>Quem é</th><th>Região</th><th>Rodada</th><th style="width:150px">Etapa</th><th style="width:150px">WhatsApp</th><th style="width:260px">Anotações</th></tr></thead>
-    <tbody id="linhas"></tbody>
-  </table></div>
-  <p class="mute" style="margin:1rem 0 3rem">Etapa e anotações salvam sozinhas ao mudar. A lista é atualizada pelo Claude a cada rodada; o que você marcar aqui não é desfeito por ele.</p>
+  <section id="v-agenda" hidden><div id="cidades"></div></section>
+  <section id="v-funil" hidden><div id="funil"></div></section>
 </main>
 </div>
+
+<dialog id="ficha" aria-labelledby="fi-tit"><form id="fi-form" novalidate>
+  <div class="cab"><div><h2 id="fi-tit"></h2><p class="sub" id="fi-sub"></p></div><button class="btn" type="button" data-fecha>Fechar</button></div>
+  <div class="disse" id="fi-disse" hidden></div>
+  <label class="campo" id="fi-lh"><span>Instagram</span><input name="handle" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+  <label class="campo"><span>Nome</span><input name="nome" autocomplete="off"></label>
+  <label class="campo"><span>WhatsApp</span><input name="whatsapp" type="tel" autocomplete="off" placeholder="(12) 99999-9999"></label>
+  <div class="dois">
+    <label class="campo"><span>Cidade</span><input name="cidade" list="cids" autocomplete="off"></label>
+    <label class="campo"><span>Estado</span><input name="regiao" autocomplete="off"></label>
+  </div>
+  <datalist id="cids"></datalist>
+  <label class="campo"><span>Etapa</span><select name="etapa"></select></label>
+  <label class="campo"><span>Dia e hora da gravação</span><input name="gravacao" type="datetime-local"><small>Ao marcar um dia, a etapa passa para Agendou.</small></label>
+  <label class="campo"><span>Anotações</span><textarea name="obs" maxlength="600"></textarea></label>
+  <p class="erro" id="fi-erro" role="alert"></p>
+  <div class="rod"><button class="btn zap" id="fi-salvar">Salvar</button></div>
+</form></dialog>
+
+<dialog id="d-msg" aria-labelledby="ms-tit"><form id="ms-form">
+  <div class="cab"><h2 id="ms-tit">Mensagem do WhatsApp</h2><button class="btn" type="button" data-fecha>Fechar</button></div>
+  <label class="campo"><span>Texto que já vem escrito na conversa</span><textarea name="t" style="min-height:12rem"></textarea><small>{nome} vira o primeiro nome. {cidade} vira “ em Taubaté”, ou some quando a cidade não está preenchida. Nada é enviado sem você apertar enviar no WhatsApp.</small></label>
+  <div class="rod"><button class="btn zap">Salvar</button><button class="btn" type="button" id="ms-padrao">Voltar ao original</button></div>
+</form></dialog>
+
+<div id="aviso" role="status"></div>
 
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const NOMES = { abordado: 'Abordado', dm: 'DM enviada', respondeu: 'Respondeu', proposta: 'Proposta / conversa', link: 'Link da agenda', agendou: 'Agendou', gravou: 'Gravou', pagou: 'Pagou', perdido: 'Perdido' };
-  const ORDEM = ['abordado', 'dm', 'respondeu', 'proposta', 'link', 'agendou', 'gravou', 'pagou'];
+  const NOMES = { abordado: 'Só aquecido', dm: 'DM enviada', respondeu: 'Respondeu', proposta: 'Recebeu proposta', link: 'Recebeu a agenda', topou: 'Topou gravar', agendou: 'Agendou', gravou: 'Gravou', pagou: 'Pagou', perdido: 'Perdido' };
+  const ORDEM = ['abordado', 'dm', 'respondeu', 'proposta', 'link', 'topou', 'agendou', 'gravou', 'pagou'];
   const N = e => ORDEM.indexOf(e);
-  let D = null;
-  const norm = s => String(s || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '').toLowerCase();
-  const wa = n => { const d = String(n || '').replace(/\D/g, ''); return d ? 'https://wa.me/' + (d.length <= 11 ? '55' + d : d) : ''; };
-  const el = (tag, attrs = {}, ...filhos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } filhos.forEach(f => f && e.append(f)); return e; };
+  const PADRAO = 'Oi, {nome}! Aqui é o Rafael Mariano. Você topou gravar a entrevista comigo e estou organizando as próximas datas{cidade}. Quais dias da semana e horários costumam ser melhores pra você?';
+  let D = null, L = [], cidade = null, limite = 60, atual = null;
 
-  function etapaReal(l) {
-    if (l.etapa === 'perdido') return 'perdido';
-    const reservou = D.reservas.some(r => norm(r.instagram) === l.handle);
-    return reservou && N(l.etapa) < N('agendou') ? 'agendou' : l.etapa;
+  const el = (tag, a = {}, ...f) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a)) { if (v === null || v === undefined || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } f.flat().forEach(x => x && e.append(x)); return e; };
+  const norm = s => String(s || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?].*$/, '').toLowerCase();
+  const simples = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const digitos = v => { const s = String(v || '').trim(); let d = s.replace(/\D/g, ''); if (s.startsWith('+') && !d.startsWith('55')) return d.length >= 8 ? d : ''; d = d.replace(/^0+/, ''); if (d.length >= 12 && d.startsWith('55')) d = d.slice(2); return /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(d) ? '55' + d : ''; };
+  const fone = v => { const d = digitos(v); return !d ? '' : /^55\d{10,11}$/.test(d) ? `(${d.slice(2, 4)}) ${d.slice(4, -4)}-${d.slice(-4)}` : '+' + d; };
+  const p2 = n => String(n).padStart(2, '0');
+  const agora = () => { const d = new Date(); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+  const quando = s => new Date(s).toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const curta = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+  const modelo = () => { try { return localStorage.getItem('tour-msg') || PADRAO; } catch (e) { return PADRAO; } };
+  const primeiro = n => String(n || '').replace(/^(Dra?\.|Prof\.?a?)\s+/i, '').split(' ')[0];
+  const linkZap = l => 'https://wa.me/' + digitos(l.whatsapp) + '?text=' + encodeURIComponent(modelo().replace(/, \{nome\}/g, primeiro(l.nome) ? ', ' + primeiro(l.nome) : '').replace(/\{nome\}/g, primeiro(l.nome)).replace(/\s?\{cidade\}/g, l.cidade ? ' em ' + l.cidade : ''));
+  const linkIg = h => 'https://www.instagram.com/' + encodeURIComponent(h) + '/';
+  const linkDm = h => 'https://ig.me/m/' + encodeURIComponent(h);
+
+  let some;
+  function avisar(t, ruim) { const a = $('#aviso'); a.textContent = t; a.className = ruim ? 'ruim' : ''; clearTimeout(some); some = setTimeout(() => a.textContent = '', ruim ? 7000 : 2600); }
+
+  // Junta cada reserva ao lead certo: primeiro pelo @, depois pelo telefone (tem gente que digitou o @ errado).
+  function preparar() {
+    L = D.leads.map(l => ({ ...l }));
+    const porH = new Map(L.map(l => [l.handle, l]));
+    const porT = new Map(L.filter(l => digitos(l.whatsapp)).map(l => [digitos(l.whatsapp), l]));
+    const hoje = agora();
+    for (const r of [...D.reservas, ...D.espera]) {
+      const h = norm(r.instagram);
+      let l = porH.get(h) || porT.get(digitos(r.whatsapp));
+      if (!l) { l = { handle: h, nome: r.nome, etapa: 'topou', perfil: '' }; L.push(l); porH.set(h, l); }
+      l.nome ||= r.nome; if (!digitos(l.whatsapp)) l.whatsapp = fone(r.whatsapp);
+      l.reserva = r; r.lead = l;
+      const m = r.pathname.match(/(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})\.json$/);
+      r.em = m && r.pathname.startsWith('agenda/') ? `${m[1]}T${m[2]}:${m[3]}` : '';
+      if (l.etapa === 'perdido') continue;
+      const alvo = r.em >= hoje ? 'agendou' : 'topou';
+      if (N(l.etapa) < N(alvo)) l.etapa = alvo;
+      if (r.em >= hoje) l.gravacao ||= r.em;
+    }
   }
+  const confirmados = () => L.filter(l => l.etapa === 'topou' || l.etapa === 'agendou');
 
   function carregar() {
     return fetch('/api/admin', { cache: 'no-store' }).then(r => {
-      if (r.status === 401) { $('#login').hidden = false; $('#app').hidden = true; throw 0; }
-      return r.json();
-    }).then(j => { D = j; $('#login').hidden = true; $('#app').hidden = false; tudo(); }).catch(e => { if (e !== 0) alertar('Não consegui carregar o painel.'); });
+      if (r.status === 401) { $('#carregando').hidden = true; $('#login').hidden = false; $('#app').hidden = true; return; }
+      if (!r.ok) throw new Error('erro ' + r.status);
+      return r.json().then(j => { D = j; $('#carregando').hidden = true; $('#login').hidden = true; $('#app').hidden = false; tudo(); });
+    }).catch(() => { if (D) avisar('Não consegui atualizar. Confira a internet e recarregue a página.', true); else $('#carregando').textContent = 'O painel não carregou. Confira a internet e recarregue a página.'; });
   }
-  function alertar(t) { $('#atualizado').textContent = t; }
-
-  function salvar(handle, campos, td) {
-    return fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'lead', handle, ...campos }) })
-      .then(r => r.json()).then(j => {
-        if (!j.ok) throw new Error(j.erro);
-        const i = D.leads.findIndex(l => l.handle === handle);
-        if (i >= 0) D.leads[i] = j.lead; else D.leads.unshift(j.lead);
-        if (td) { td.classList.add('salvo'); setTimeout(() => td.classList.remove('salvo'), 1200); }
-        cartoes(); funil(); acao();
-      }).catch(e => alertar('Erro ao salvar: ' + (e.message || '')));
+  async function enviar(corpo) {
+    let r, j;
+    try { r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); j = await r.json(); }
+    catch (e) { throw new Error(r && r.status === 401 ? 'Seu login venceu. Recarregue a página e entre de novo.' : 'Não salvou. Confira a internet e tente de novo.'); }
+    if (!j.ok) throw new Error(j.erro || 'Não salvou. Tente de novo.');
+    return j;
   }
-
-  function tudo() {
-    const at = D.atualizado ? new Date(D.atualizado) : null;
-    $('#atualizado').textContent = at ? 'Leads atualizados em ' + at.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
-    cartoes(); acao(); cidades(); funil(); tabela();
+  async function salvar(handle, campos) {
+    const j = await enviar({ acao: 'lead', handle, ...campos });
+    const i = D.leads.findIndex(l => l.handle === j.lead.handle);
+    if (i >= 0) D.leads[i] = j.lead; else D.leads.push(j.lead);
+    tudo();
   }
 
-  function cartoes() {
-    const sp = D.tour.find(t => t.id === 'sp');
-    const resSp = D.reservas.filter(r => r.pathname.startsWith(sp.prefixo) && sp.slots.some(s => r.pathname.endsWith(s.id + '.json')));
-    const quentes = D.leads.filter(l => N(etapaReal(l)) >= N('respondeu'));
-    const c = [
-      ['Reservas em SP', resSp.length + ' de ' + sp.slots.length],
-      ['Leads quentes', quentes.length],
-      ['Quentes em SP', quentes.filter(l => l.regiao === 'SP').length],
-      ['Lista de espera', D.espera.length],
-      ['Pagaram', D.leads.filter(l => l.etapa === 'pagou').length],
-    ];
-    const box = $('#cartoes'); box.innerHTML = '';
-    c.forEach(([t, v]) => box.append(el('div', { class: 'cartao' }, el('span', { class: 'mute', text: t }), el('b', { text: String(v) }))));
+  function tudo() { preparar(); rota(); lista(); todos(); agenda(); funil(); }
+
+  function rota() {
+    const c = confirmados(), tel = c.filter(l => digitos(l.whatsapp)).length, dia = c.filter(l => l.gravacao).length;
+    $('#resumo').textContent = `${plural(c.length, 'pessoa topou', 'pessoas toparam')} gravar. ${tel} com telefone, ${dia ? dia + ' com dia marcado' : 'nenhuma com dia marcado'}.`;
+    const n = {}; c.forEach(l => { const k = l.cidade || ''; n[k] = (n[k] || 0) + 1; });
+    if (cidade !== null && !n[cidade]) cidade = null;
+    const cs = Object.keys(n).sort((a, b) => !a - !b || n[b] - n[a] || a.localeCompare(b));
+    const max = Math.max(1, ...Object.values(n));
+    const box = $('#rota'), x = box.scrollLeft; box.innerHTML = '';
+    cs.forEach(k => box.append(el('li', {}, el('button', { class: 'parada', type: 'button', 'aria-pressed': String(cidade === k), onclick: () => { cidade = cidade === k ? null : k; rota(); lista(); } },
+      el('i', { style: `--d:${Math.round(28 + 26 * Math.sqrt(n[k] / max))}px` }, el('b', { text: n[k] })), el('span', { text: k || 'Cidade a confirmar' })))));
+    box.scrollLeft = x;
+    const d = $('#cids'); d.innerHTML = ''; [...new Set(L.map(l => l.cidade).filter(Boolean))].sort().forEach(v => d.append(el('option', { value: v })));
   }
 
-  function acao() {
-    const sp = D.leads.filter(l => l.regiao === 'SP' && ['respondeu', 'proposta', 'link'].includes(etapaReal(l)));
-    const box = $('#acao');
-    if (!sp.length) { box.hidden = true; return; }
-    box.hidden = false; box.innerHTML = '';
-    box.append(el('b', { text: sp.length + ' leads quentes de SP ainda sem horário: ofereça quinta 17 ou sexta 18.' }));
-    const ul = el('ul');
-    sp.slice(0, 40).forEach(l => ul.append(el('li', {}, el('a', { href: 'https://instagram.com/' + l.handle, target: '_blank', rel: 'noopener', text: '@' + l.handle }), document.createTextNode(' · ' + NOMES[etapaReal(l)] + (l.whatsapp ? ' · ' : '')), l.whatsapp ? el('a', { href: wa(l.whatsapp), target: '_blank', rel: 'noopener', text: 'WhatsApp' }) : null)));
-    box.append(ul);
+  function filtrados() {
+    const b = simples($('#c-busca').value.trim().replace(/^@/, '')), v = $('#c-ver').value;
+    return confirmados().filter(l => (cidade === null || (l.cidade || '') === cidade)
+      && (!b || simples(l.nome + ' ' + l.handle).includes(b))
+      && (v !== 'chamar' || (!l.chamadoEm && !l.gravacao)) && (v !== 'chamados' || l.chamadoEm) && (v !== 'semtel' || !digitos(l.whatsapp)) && (v !== 'comdia' || l.gravacao))
+      .sort((a, b) => !!b.gravacao - !!a.gravacao || !!digitos(b.whatsapp) - !!digitos(a.whatsapp) || (a.nome || a.handle).localeCompare(b.nome || b.handle));
   }
 
-  function cidades() {
-    const box = $('#cidades'); box.innerHTML = '';
-    D.tour.forEach(t => {
-      const res = D.reservas.filter(r => r.pathname.startsWith(t.prefixo));
-      const esp = D.espera.filter(e => e.pathname.startsWith('espera/' + t.id + '/'));
-      const c = el('section', { class: 'cid' }, el('h3', { text: t.nome }), el('span', { class: 'tag' + (t.aberta ? ' ok' : ''), text: t.aberta ? 'Aberta · ' + t.periodo : 'Em breve' }));
-      const porDia = {};
-      t.slots.forEach(s => (porDia[s.rotulo] = porDia[s.rotulo] || []).push(s));
-      Object.entries(porDia).forEach(([rot, arr]) => {
-        const d = el('div', { class: 'dia' }, el('h4', { text: rot }));
-        arr.forEach(s => { const r = res.find(x => x.pathname.endsWith('/' + s.id + '.json')); d.append(linhaSlot(s.hora, r)); });
-        c.append(d);
+  function pessoa(l, completo) {
+    const tel = digitos(l.whatsapp), nome = l.nome || '@' + l.handle;
+    const quem = el('div', { class: 'quem' },
+      el('button', { class: 'nome', type: 'button', text: nome, onclick: () => abrir(l) }),
+      el('div', { class: 'sub' }, el('a', { href: linkIg(l.handle), target: '_blank', rel: 'noopener', text: '@' + l.handle }), tel ? ', ' : '', tel && el('span', { style: 'white-space:nowrap', text: fone(l.whatsapp) })),
+      l.perfil && el('div', { class: 'sub', text: l.perfil + (l.seguidores ? ` (${l.seguidores} seguidores)` : '') }),
+      l.gravacao && el('div', { class: 'dia', text: 'Grava ' + quando(l.gravacao) }),
+      l.obs && el('div', { class: 'nota', text: l.obs }));
+    const editar = el('button', { class: 'btn editar', type: 'button', text: completo && !l.gravacao ? 'Marcar dia' : 'Editar', 'aria-label': (completo && !l.gravacao ? 'Marcar dia com ' : 'Editar ') + nome, onclick: () => abrir(l, completo && !l.gravacao) });
+    const falar = el('div', { class: 'acoes' }, tel
+      ? el('a', { class: 'btn zap', href: linkZap(l), target: '_blank', rel: 'noopener', text: 'WhatsApp', 'aria-label': 'Abrir WhatsApp de ' + nome })
+      : el('a', { class: 'btn', href: linkDm(l.handle), target: '_blank', rel: 'noopener', text: 'Abrir Direct', 'aria-label': 'Abrir Direct de ' + nome }));
+    let meio;
+    if (completo) {
+      const ck = el('input', { type: 'checkbox', 'aria-label': 'Já chamei ' + nome });
+      ck.checked = !!l.chamadoEm;
+      ck.addEventListener('change', async () => {
+        ck.disabled = true;
+        try { await salvar(l.handle, { chamadoEm: ck.checked ? agora().slice(0, 10) : '', ...base(l) }); avisar(ck.checked ? 'Marcado: já chamei ' + nome : 'Desmarcado'); }
+        catch (e) { ck.checked = !ck.checked; ck.disabled = false; avisar(e.message, true); }
       });
-      const fora = res.filter(r => !t.slots.some(s => r.pathname.endsWith('/' + s.id + '.json')));
-      if (fora.length) {
-        const d = el('div', { class: 'dia' }, el('h4', { text: 'Fora dos dias atuais: remarcar' }));
-        fora.forEach(r => d.append(linhaSlot(r.rotulo + ' ' + r.hora, r, true)));
-        c.append(d);
+      meio = el('label', { class: 'ja' }, ck, el('span', { text: l.chamadoEm ? 'Chamei em ' + curta(l.chamadoEm) : 'Já chamei' }));
+    } else meio = el('span', { class: 'etq', text: [NOMES[l.etapa], l.cidade || l.regiao].filter(Boolean).join(', ') });
+    return el('article', { class: 'p' }, quem, completo ? falar : meio, completo ? meio : falar, editar);
+  }
+  // Pessoa que só existe pela reserva da agenda: leva os dados dela no primeiro salvamento.
+  const base = l => D.leads.some(x => x.handle === l.handle) ? {} : { nome: l.nome || '', whatsapp: l.whatsapp || '', etapa: l.etapa };
+
+  function lista() {
+    const box = $('#lista'), f = filtrados(); box.innerHTML = '';
+    if (!f.length) { box.append(el('p', { class: 'vazio', text: confirmados().length ? 'Ninguém com esse filtro. Toque de novo na cidade ou volte para “Todas as pessoas”.' : 'Ninguém confirmado ainda. Mude a etapa de um lead para “Topou gravar” e ele aparece aqui.' })); return; }
+    const g = new Map(); f.forEach(l => { const k = l.cidade || ''; g.has(k) ? g.get(k).push(l) : g.set(k, [l]); });
+    [...g].sort(([a, x], [b, y]) => !a - !b || y.length - x.length || a.localeCompare(b)).forEach(([k, ls]) =>
+      box.append(el('section', { class: 'grupo' }, el('h2', { text: k || 'Cidade a confirmar' }, el('span', { text: ls.length })), ls.map(l => pessoa(l, true)))));
+  }
+
+  function todos() {
+    const b = simples($('#t-busca').value.trim().replace(/^@/, '')), e = $('#t-etapa').value, r = $('#t-reg').value;
+    const f = L.filter(l => (!e || (e === 'conversa' ? ['respondeu', 'proposta', 'link'].includes(l.etapa) : l.etapa === e))
+      && (!r || (r === '?' ? !l.regiao : r === 'outros' ? l.regiao && !['SP', 'RJ', 'MG'].includes(l.regiao) : l.regiao === r))
+      && (!b || simples([l.handle, l.nome, l.perfil, l.cidade, l.regiao, l.obs].join(' ')).includes(b)))
+      .sort((a, b) => N(b.etapa) - N(a.etapa) || a.handle.localeCompare(b.handle));
+    $('#t-cont').textContent = f.length === L.length ? plural(L.length, 'lead', 'leads') : `${f.length} de ${L.length} leads`;
+    const box = $('#t-lista'); box.innerHTML = '';
+    if (!f.length) box.append(el('p', { class: 'vazio', text: 'Nenhum lead com esse filtro. Limpe a busca ou escolha “Todas as etapas”.' }));
+    f.slice(0, limite).forEach(l => box.append(pessoa(l, false)));
+    $('#t-mais').hidden = f.length <= limite;
+  }
+
+  function agenda() {
+    const box = $('#cidades'), hoje = agora(); box.innerHTML = '';
+    const prox = L.filter(l => l.gravacao >= hoje && l.etapa === 'agendou').sort((a, b) => a.gravacao.localeCompare(b.gravacao));
+    const s = el('section', { class: 'cid', style: 'border-top:0;padding-top:0' }, el('h2', { text: 'Próximas gravações' }));
+    if (!prox.length) s.append(el('p', { class: 'vazio', style: 'padding-bottom:0', text: 'Nenhum dia marcado. Em Confirmados, escolha uma cidade e use “Marcar dia”.' }));
+    prox.forEach(l => s.append(el('div', { class: 'vaga' }, el('time', { datetime: l.gravacao, text: quando(l.gravacao) }), ficha(l, l.reserva), el('button', { class: 'btn', type: 'button', text: 'Editar', 'aria-label': 'Editar ' + (l.nome || l.handle), onclick: () => abrir(l) }))));
+    box.append(s);
+    D.tour.forEach(t => {
+      const res = D.reservas.filter(r => r.pathname.startsWith(t.prefixo)), esp = D.espera.filter(x => x.pathname.startsWith('espera/' + t.id + '/'));
+      const c = el('section', { class: 'cid' }, el('h2', { text: t.nome }), el('p', { class: 'mute', text: t.aberta ? 'Aberta no site: ' + t.periodo : 'Fechada no site. Quem entra na página cai na lista de espera.' }));
+      if (t.aberta) {
+        const livres = t.slots.filter(x => x.id.slice(0, 10) >= hoje.slice(0, 10) && !res.some(r => r.pathname.endsWith('/' + x.id + '.json')));
+        c.append(el('h3', { text: 'Horários livres' }), el('p', { class: 'mute', text: livres.map(x => x.rotulo + ' ' + x.hora).join('; ') || 'Todos ocupados.' }));
       }
-      if (esp.length) {
-        const d = el('div', { class: 'dia' }, el('h4', { text: 'Lista de espera (' + esp.length + ')' }));
-        esp.forEach(e => d.append(el('div', { class: 'slot' }, el('span', { class: 'h', text: '·' }), pessoa(e), el('span'))));
-        c.append(d);
-      }
+      const bloco = (tit, rs) => { if (rs.length) c.append(el('h3', { text: tit }), ...rs.map(r => el('div', { class: 'vaga' }, el('time', { text: r.em ? quando(r.em) : 'Sem dia' }), ficha(r.lead, r), r.em ? apagar(r) : el('span')))); };
+      bloco('Reservados', res.filter(r => r.em >= hoje));
+      bloco('Para remarcar (o dia já passou)', res.filter(r => r.em < hoje));
+      bloco('Lista de espera', esp);
       box.append(c);
     });
   }
-  function pessoa(r) {
-    const ig = norm(r.instagram);
-    const q = el('div', { class: 'q' }, el('b', { text: r.nome }), el('br'), el('a', { href: 'https://instagram.com/' + ig, target: '_blank', rel: 'noopener', text: '@' + ig }));
-    if (r.whatsapp) q.append(document.createTextNode(' · '), el('a', { href: wa(r.whatsapp), target: '_blank', rel: 'noopener', text: r.whatsapp }));
-    if (r.local) q.append(el('br'), el('span', { class: 'mute', text: r.local }));
-    if (r.obs) q.append(el('br'), el('span', { class: 'mute', text: '“' + r.obs + '”' }));
-    return q;
-  }
-  function linhaSlot(hora, r, fora) {
-    if (!r) return el('div', { class: 'slot livre' }, el('span', { class: 'h', text: hora }), el('span', { class: 'q', text: 'livre' }), el('span'));
-    const b = el('button', { class: 'x', type: 'button', text: 'Liberar', title: 'Apaga a reserva e libera o horário', onclick: () => {
-      if (!confirm('Liberar o horário de ' + r.nome + '? A reserva será apagada.')) return;
-      fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'cancelar', pathname: r.pathname }) })
-        .then(x => x.json()).then(j => { if (j.ok) carregar(); else alertar(j.erro); });
-    } });
-    return el('div', { class: 'slot' + (fora ? ' fora' : '') }, el('span', { class: 'h', text: hora }), pessoa(r), b);
-  }
+  const ficha = (l, r) => el('div', { class: 'quem' }, el('button', { class: 'nome', type: 'button', text: l.nome || (r && r.nome) || '@' + l.handle, onclick: () => abrir(l) }),
+    el('div', { class: 'sub' }, digitos(l.whatsapp) ? el('a', { href: linkZap(l), target: '_blank', rel: 'noopener', text: fone(l.whatsapp) }) : '@' + l.handle), (r && r.local || l.cidade) && el('div', { class: 'sub', text: r && r.local || l.cidade }));
+  const apagar = r => el('button', { class: 'btn perigo', type: 'button', text: 'Apagar reserva', 'aria-label': 'Apagar reserva de ' + r.nome, onclick: async () => {
+    if (!confirm('Apagar a reserva de ' + r.nome + '? O horário fica livre e isso não pode ser desfeito.')) return;
+    // guarda telefone e etapa no lead antes, para a pessoa não sumir dos confirmados
+    try { const l = r.lead; await salvar(l.handle, { nome: l.nome || r.nome, whatsapp: fone(l.whatsapp), etapa: r.em >= agora() && l.etapa === 'agendou' ? 'topou' : l.etapa, ...(l.gravacao === r.em ? { gravacao: '' } : {}) }); await enviar({ acao: 'cancelar', pathname: r.pathname }); await carregar(); avisar('Reserva apagada'); } catch (e) { avisar(e.message, true); }
+  } });
 
   function funil() {
-    const vivos = D.leads.filter(l => etapaReal(l) !== 'perdido');
-    const cont = ORDEM.map(e => vivos.filter(l => N(etapaReal(l)) >= N(e)).length);
+    const vivos = L.filter(l => l.etapa !== 'perdido'), c = e => vivos.filter(l => N(l.etapa) >= N(e)).length;
     const box = $('#funil'); box.innerHTML = '';
-    cont.forEach((n, i) => {
-      const pct = i ? (cont[i - 1] ? Math.round(n / cont[i - 1] * 100) : 0) : null;
-      const num = el('span', { class: 'f-num', text: String(n) });
-      if (pct !== null) num.append(el('small', { text: pct + '%' }));
-      const bar = el('div', { class: 'f-bar', role: 'img', 'aria-label': NOMES[ORDEM[i]] + ': ' + n }, el('i'));
-      bar.firstChild.style.width = (cont[0] ? n / cont[0] * 100 : 0) + '%';
-      box.append(el('div', { class: 'f-linha' }, el('span', { text: NOMES[ORDEM[i]] }), bar, num));
-    });
-    const perd = D.leads.length - vivos.length;
-    if (perd) box.append(el('p', { class: 'mute', text: perd + ' marcados como perdidos (fora do funil).' }));
+    box.append(el('h2', { class: 'resumo', text: 'Até onde cada pessoa chegou', style: 'margin-bottom:1.25rem' }));
+    const passos = [['abordado', 'Abordadas'], ['dm', 'Receberam DM'], ['respondeu', 'Responderam'], ['topou', 'Toparam gravar'], ['agendou', 'Agendaram'], ['gravou', 'Gravaram'], ['pagou', 'Pagaram']];
+    const tot = c('abordado') || 1;
+    passos.forEach(([e, t]) => { const i = el('i'); i.style.width = c(e) / tot * 100 + '%'; box.append(el('div', { class: 'f' + (e === 'topou' ? ' alvo' : '') }, el('span', { text: t }), el('div', { 'aria-hidden': 'true' }, i), el('b', { text: c(e) }))); });
+    const pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '0%';
+    box.append(el('div', { class: 'taxas' },
+      el('p', { text: `De quem recebeu DM, ${pc(c('respondeu'), c('dm'))} respondeu.` }),
+      el('p', { text: `De quem respondeu, ${pc(c('topou'), c('respondeu'))} topou gravar.` }),
+      el('p', { class: 'mute', text: 'Cada linha inclui quem passou para as etapas seguintes. Quem pagou aparece também em gravaram.' + (L.length > vivos.length ? ' Fora da conta: ' + plural(L.length - vivos.length, 'pessoa perdida.', 'pessoas perdidas.') : '') })));
   }
 
-  function tabela() {
-    const fe = $('#f-etapa').value, fr = $('#f-reg').value, fb = $('#f-busca').value.trim().toLowerCase();
-    const lista = D.leads.filter(l => {
-      const e = etapaReal(l);
-      if (fe === 'quentes' && !(N(e) >= N('respondeu'))) return false;
-      if (fe && fe !== 'quentes' && e !== fe) return false;
-      if (fr === 'outros' && (['SP', 'RJ', 'MG', ''].includes(l.regiao))) return false;
-      if (fr === '?' && l.regiao) return false;
-      if (fr && !['outros', '?'].includes(fr) && l.regiao !== fr) return false;
-      if (fb && !(l.handle + ' ' + l.nome + ' ' + l.perfil + ' ' + (l.obs || '')).toLowerCase().includes(fb)) return false;
-      return true;
-    }).sort((a, b) => N(etapaReal(b)) - N(etapaReal(a)) || a.handle.localeCompare(b.handle));
-    $('#f-cont').textContent = lista.length + ' de ' + D.leads.length;
-    const tb = $('#linhas'); tb.innerHTML = '';
-    lista.forEach(l => {
-      const sel = el('select', { 'aria-label': 'Etapa de @' + l.handle });
-      [...ORDEM, 'perdido'].forEach(e => { const o = el('option', { value: e, text: NOMES[e] }); if (e === etapaReal(l)) o.selected = true; sel.append(o); });
-      const tdE = el('td', {}, sel);
-      sel.addEventListener('change', () => salvar(l.handle, { etapa: sel.value }, tdE));
-      const inW = el('input', { value: l.whatsapp || '', placeholder: '(11) 9…', 'aria-label': 'WhatsApp de @' + l.handle });
-      const tdW = el('td', {}, inW);
-      if (l.whatsapp) tdW.append(el('a', { href: wa(l.whatsapp), target: '_blank', rel: 'noopener', text: 'abrir' }));
-      inW.addEventListener('change', () => salvar(l.handle, { whatsapp: inW.value }, tdW));
-      const inR = el('input', { value: l.regiao || '', 'aria-label': 'Região de @' + l.handle, style: 'width:90px' });
-      const tdR = el('td', {}, inR);
-      inR.addEventListener('change', () => salvar(l.handle, { regiao: inR.value.trim().toUpperCase().length <= 2 ? inR.value.trim().toUpperCase() : inR.value.trim() }, tdR));
-      const inO = el('input', { value: l.obs || '', placeholder: 'anotação…', 'aria-label': 'Anotação de @' + l.handle });
-      const tdO = el('td', {}, inO);
-      inO.addEventListener('change', () => salvar(l.handle, { obs: inO.value }, tdO));
-      tb.append(el('tr', {},
-        el('td', {}, el('a', { href: 'https://instagram.com/' + l.handle, target: '_blank', rel: 'noopener', text: '@' + l.handle })),
-        el('td', {}, el('div', { text: l.nome || '' }), el('div', { class: 'perfil', text: [l.perfil, l.seguidores].filter(Boolean).join(' · ') })),
-        tdR, el('td', { class: 'mute', text: l.rodada || '' }), tdE, tdW, tdO));
-    });
+  // Ficha da pessoa
+  const F = $('#fi-form').elements;
+  ORDEM.concat('perdido').forEach(e => { F.etapa.append(el('option', { value: e, text: NOMES[e] })); $('#t-etapa').append(el('option', { value: e, text: NOMES[e] })); });
+  function abrir(l, focarDia) {
+    atual = l;
+    $('#fi-tit').textContent = l ? l.nome || '@' + l.handle : 'Novo lead';
+    $('#fi-sub').textContent = l ? '@' + l.handle + (l.rodada ? ', rodada ' + l.rodada.replace(/^R/, '') : '') : '';
+    $('#fi-lh').hidden = !!l; F.handle.value = '';
+    for (const k of ['nome', 'cidade', 'regiao', 'gravacao', 'obs']) F[k].value = l && l[k] || '';
+    F.whatsapp.value = l ? fone(l.whatsapp) : '';
+    F.etapa.value = l ? l.etapa : 'topou';
+    const r = l && l.reserva, d = $('#fi-disse');
+    d.hidden = !(r && (r.local || r.obs)); d.textContent = r ? [r.local && 'Local que a pessoa informou: ' + r.local, r.obs && 'O que escreveu na reserva: ' + r.obs].filter(Boolean).join('\n') : '';
+    $('#fi-erro').textContent = ''; $('#ficha').showModal();
+    (focarDia ? F.gravacao : l ? $('#ficha [data-fecha]') : F.handle).focus();
   }
+  F.gravacao.addEventListener('change', () => { if (F.gravacao.value && N(F.etapa.value) < N('agendou')) F.etapa.value = 'agendou'; if (!F.gravacao.value && F.etapa.value === 'agendou') F.etapa.value = 'topou'; });
+  $('#fi-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const h = atual ? atual.handle : norm(F.handle.value), erro = $('#fi-erro'), bt = $('#fi-salvar'); erro.textContent = '';
+    if (!/^[a-z0-9._]{2,30}$/.test(h)) { erro.textContent = 'Digite o Instagram da pessoa, como @nome.'; F.handle.focus(); return; }
+    if (F.whatsapp.value.trim() && !digitos(F.whatsapp.value)) { erro.textContent = 'O telefone parece incompleto. Use DDD e número, como (12) 99999-9999.'; F.whatsapp.focus(); return; }
+    const uf = F.regiao.value.trim(), c = { nome: F.nome.value.trim(), whatsapp: F.whatsapp.value.trim(), cidade: F.cidade.value.trim(), regiao: uf.length <= 2 ? uf.toUpperCase() : uf, gravacao: F.gravacao.value.slice(0, 16), obs: F.obs.value.trim() };
+    if (!atual || F.etapa.value !== atual.etapa || base(atual).etapa) c.etapa = F.etapa.value;
+    if (!atual) c.novo = true;
+    bt.disabled = true; bt.textContent = 'Salvando…';
+    try { await salvar(h, c); $('#ficha').close(); avisar('Salvo'); } catch (e) { erro.textContent = e.message; }
+    bt.disabled = false; bt.textContent = 'Salvar';
+  });
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target.closest('[data-fecha]')) d.close(); }));
 
-  [...ORDEM, 'perdido'].forEach(e => $('#f-etapa').append(el('option', { value: e, text: NOMES[e] })));
-  ['#f-etapa', '#f-reg'].forEach(s => $(s).addEventListener('change', tabela));
-  $('#f-busca').addEventListener('input', tabela);
-  $('#novo').addEventListener('click', () => {
-    const h = prompt('Instagram do lead (sem @):'); if (!h) return;
-    salvar(norm(h), { etapa: 'respondeu' }).then(() => { $('#f-busca').value = norm(h); tabela(); });
+  // Mensagem do WhatsApp (fica guardada neste navegador)
+  const M = $('#ms-form').elements.t;
+  $('#msg').addEventListener('click', () => { M.value = modelo(); $('#d-msg').showModal(); M.focus(); });
+  $('#ms-padrao').addEventListener('click', () => { M.value = PADRAO; });
+  $('#ms-form').addEventListener('submit', e => { e.preventDefault(); try { localStorage.setItem('tour-msg', M.value.trim() || PADRAO); avisar('Mensagem salva neste aparelho'); } catch (x) { avisar('Este navegador não deixou guardar a mensagem.', true); } $('#d-msg').close(); tudo(); });
+
+  $('#baixar').addEventListener('click', () => {
+    const cel = v => { v = String(v || ''); if (/^[=+\-@\t]/.test(v) && !/^\+\d+$/.test(v) && !/^@[\w.]+$/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const f = filtrados(), linhas = [['Nome', 'Perfil', 'Cidade', 'Telefone', 'Dia da gravação', 'Já chamei em', 'Anotações'], ...f.map(l => [l.nome, '@' + l.handle, l.cidade, fone(l.whatsapp), l.gravacao ? quando(l.gravacao) : '', l.chamadoEm ? curta(l.chamadoEm) : '', l.obs])];
+    const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + linhas.map(r => r.map(cel).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' })), download: 'confirmados-' + agora().slice(0, 10) + '.csv' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); avisar('Planilha com ' + plural(f.length, 'pessoa', 'pessoas'));
   });
 
+  $('#importar').addEventListener('click', () => $('#arquivo').click());
+  $('#arquivo').addEventListener('change', async e => {
+    const a = e.target.files[0]; if (!a) return;
+    try {
+      let j; try { j = JSON.parse(await a.text()); } catch (x) { throw new Error('Esse arquivo não é uma lista do painel. Use o admin-leads.json.'); }
+      avisar('Importando…');
+      const campos = ['handle', 'nome', 'perfil', 'seguidores', 'cidade', 'regiao', 'rodada', 'etapa', 'whatsapp', 'fontes'];
+      const r = await enviar({ acao: 'importar', leads: (Array.isArray(j) ? j : j.leads || []).map(l => Object.fromEntries(campos.map(k => [k, l[k]]))) });
+      await carregar(); avisar(`Lista importada: ${r.novos} novos, ${r.atualizados} atualizados`);
+    } catch (x) { avisar(x.message, true); }
+    e.target.value = '';
+  });
+
+  function aba() {
+    const v = ['confirmados', 'todos', 'agenda', 'funil'].find(x => '#' + x === location.hash) || 'confirmados';
+    document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== 'v-' + v);
+    document.querySelectorAll('.abas a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', aba); aba();
+  $('#c-busca').addEventListener('input', lista); $('#c-ver').addEventListener('change', lista);
+  $('#t-busca').addEventListener('input', () => { limite = 60; todos(); });
+  ['#t-etapa', '#t-reg'].forEach(s => $(s).addEventListener('change', () => { limite = 60; todos(); }));
+  $('#t-mais').addEventListener('click', () => { limite += 60; todos(); });
+  $('#novo').addEventListener('click', () => abrir(null));
   carregar();
 })();
 </script>
