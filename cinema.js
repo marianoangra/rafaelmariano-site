@@ -95,6 +95,27 @@
     $$(".kb").forEach((el) => kbio.observe(el));
   }
 
+  /* menu do celular */
+  const topo = $("header");
+  const botao = $(".menu");
+  if (topo && botao) {
+    const abrir = (v) => {
+      topo.classList.toggle("open", v);
+      botao.setAttribute("aria-expanded", String(v));
+      botao.setAttribute("aria-label", v ? "Fechar menu" : "Abrir menu");
+    };
+    botao.addEventListener("click", () => abrir(!topo.classList.contains("open")));
+    d.addEventListener("click", (e) => {
+      if (!topo.contains(e.target) || e.target.closest("#menu a")) abrir(false);
+    });
+    d.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !topo.classList.contains("open")) return;
+      abrir(false);
+      botao.focus();
+    });
+    matchMedia("(min-width: 941px)").addEventListener("change", () => abrir(false));
+  }
+
   /* menu: seção atual sublinhada */
   const links = $$("nav a[href^='#']:not(.btn)");
   if ("IntersectionObserver" in window && links.length) {

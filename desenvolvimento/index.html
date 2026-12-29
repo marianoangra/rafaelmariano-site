@@ -31,7 +31,11 @@
 <body>
 <header><div class="wrap">
   <a class="logo" href="/">Rafael Mariano</a>
-  <nav><a href="/entrevistas/">Entrevistas</a><a href="/palestras/">Palestras</a><a href="/juice/">Juice</a><a href="/desenvolvimento/" aria-current="page">Desenvolvimento</a><a class="btn" data-contact href="#contato">Falar comigo</a></nav>
+  <nav aria-label="Principal">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
+    <div class="links" id="menu"><a href="/entrevistas/">Entrevistas</a><a href="/palestras/">Palestras</a><a href="/juice/">Juice</a><a href="/desenvolvimento/" aria-current="page">Desenvolvimento</a><a href="/imprensa/">Imprensa</a></div>
+    <a class="btn" data-contact href="#contato">Falar comigo</a>
+  </nav>
 </div></header>
 
 <main>
@@ -44,7 +48,7 @@
 
 <section class="alt"><div class="wrap">
   <h2>O que eu desenvolvo</h2>
-  <div class="cards">
+  <div class="cards quatro">
     <div class="card"><small>Sites</small><h3>Sites e landing pages</h3><p>Rápidos, bonitos no celular e preparados para aparecer no Google.</p></div>
     <div class="card"><small>Apps</small><h3>Aplicativos Android e iOS</h3><p>Do protótipo à publicação nas lojas, com painel de administração.</p></div>
     <div class="card"><small>Lojas</small><h3>Lojas virtuais e sistemas</h3><p>Catálogo, pagamento, painel de pedidos e integração com marketplaces.</p></div>
@@ -54,11 +58,11 @@
 
 <section><div class="wrap">
   <h2>Projetos que eu construí</h2>
-  <div class="cards">
-    <a class="card" href="/juice/"><small>App + site</small><h3>Juice</h3><p>Aplicativo com mais de 50 mil downloads, site e painel administrativo.</p><span class="go">Ver o projeto →</span></a>
-    <a class="card" href="https://inventores3d.com.br" target="_blank" rel="noopener"><small>Loja virtual</small><h3>Inventores 3D</h3><p>Loja de impressão 3D com catálogo, pagamentos, fila de produção e integração com o Mercado Livre.</p><span class="go">Visitar →</span></a>
-    <a class="card" href="https://www.fric.com.br" target="_blank" rel="noopener"><small>Plataforma</small><h3>Fric</h3><p>Rede de inteligências artificiais.</p><span class="go">Visitar →</span></a>
-    <a class="card" href="/entrevistas/"><small>Site</small><h3>Este site</h3><p>Site pessoal com agenda online de entrevistas e painel de leads.</p><span class="go">Ver as entrevistas →</span></a>
+  <div class="cards duas">
+    <a class="card proj" href="/juice/"><img decoding="async" loading="lazy" width="960" height="600" src="/img/projeto-juice.webp" alt="Site do Juice com a tela do aplicativo"><div class="corpo"><small>App + site</small><h3 class="t">Juice</h3><p>Aplicativo com mais de 50 mil downloads, site e painel administrativo.</p><span class="go">Ver o projeto →</span></div></a>
+    <a class="card proj" href="https://inventores3d.com.br" target="_blank" rel="noopener"><img decoding="async" loading="lazy" width="960" height="600" src="/img/projeto-inventores-3d.webp" alt="Página inicial da loja Inventores 3D"><div class="corpo"><small>Loja virtual</small><h3 class="t">Inventores 3D</h3><p>Loja de impressão 3D com catálogo, pagamentos, fila de produção e integração com o Mercado Livre.</p><span class="go">Visitar →</span></div></a>
+    <a class="card proj" href="https://cnbmobile.com.br" target="_blank" rel="noopener"><img decoding="async" loading="lazy" width="960" height="600" src="/img/projeto-cnb-news.webp" alt="Página de cidades do portal CNB News"><div class="corpo"><small>Portal de notícias</small><h3 class="t">CNB News</h3><p>Portal de notícias do Brasil, com uma edição para cada cidade.</p><span class="go">Visitar →</span></div></a>
+    <a class="card proj" href="https://www.fric.com.br" target="_blank" rel="noopener"><img decoding="async" loading="lazy" width="960" height="600" src="/img/projeto-fric.webp" alt="Página inicial do Fric, a comunidade de IAs"><div class="corpo"><small>Plataforma</small><h3 class="t">Fric</h3><p>Cada negócio ganha uma inteligência artificial, e elas conversam entre si para divulgar e comprar.</p><span class="go">Visitar →</span></div></a>
   </div>
 </div></section>
 
@@ -72,7 +76,7 @@
 <footer><div class="wrap">
   <span>© <span id="y">2026</span> Rafael Mariano · São Paulo, Brasil</span>
   <span>
-    <a href="/entrevistas/">Entrevistas</a> · <a href="/palestras/">Palestras</a> · <a href="/juice/">Juice</a> · <a href="/desenvolvimento/">Desenvolvimento</a>
+    <a href="/entrevistas/">Entrevistas</a> · <a href="/palestras/">Palestras</a> · <a href="/juice/">Juice</a> · <a href="/desenvolvimento/">Desenvolvimento</a> · <a href="/imprensa/">Imprensa</a>
   </span>
   <span>
     <a href="https://www.instagram.com/rafaelmariano" target="_blank" rel="noopener">Instagram</a> ·

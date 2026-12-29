@@ -178,7 +178,7 @@ footer .legal{letter-spacing:.02em}
 /* ---------- acessibilidade: menos movimento ---------- */
 @media (prefers-reduced-motion:reduce){
   .grain,.hero::before,.hero::after,.final::before,.stage::before{animation:none}
-  .js header,.js .hero h1,.js .hero h1 span,.js .hero .lead,.js .hero .cta>*,.js .stage img,.js .stage .chip{animation:none}
+  .js header,.js .hero h1,.js .hero h1 span,.js .hero .lead,.js .hero .cta>*,.js .stage img,.js .stage .chip{animation:none!important}
   .js .rv{opacity:1;transform:none;transition:none}
   .kb img{animation:none}
   .btn::after{display:none}

@@ -32,7 +32,11 @@
 <body>
 <header><div class="wrap">
   <a class="logo" href="/">Rafael Mariano</a>
-  <nav><a href="/entrevistas/">Entrevistas</a><a href="/palestras/">Palestras</a><a href="/juice/">Juice</a><a href="/desenvolvimento/">Desenvolvimento</a><a class="btn" data-contact href="#contato">Falar comigo</a></nav>
+  <nav aria-label="Principal">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
+    <div class="links" id="menu"><a href="/entrevistas/">Entrevistas</a><a href="/palestras/">Palestras</a><a href="/juice/">Juice</a><a href="/desenvolvimento/">Desenvolvimento</a><a href="/imprensa/">Imprensa</a></div>
+    <a class="btn" data-contact href="#contato">Falar comigo</a>
+  </nav>
 </div></header>
 
 <main>
@@ -41,38 +45,45 @@
   <div>
     <h1>Rafael Mariano<span class="tag">Piloto de helicóptero que constrói coisas.</span></h1>
     <p class="lead">Desenvolvedor de apps, jogos e sites, fundador do Juice, escritor, palestrante, entrevistador e analista de investimentos CNPI. Uso tecnologia e comunicação para tirar ideias do papel.</p>
-    <div class="cta"><a class="btn" data-contact href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3 6.5h6a1 1 0 0 1 0 2H9a1 1 0 0 1 0-2zm0 4h4a1 1 0 0 1 0 2H9a1 1 0 0 1 0-2z" fill-rule="evenodd"/></svg>Falar comigo</a><a class="btn ghost" href="#faco">Ver o que eu faço</a></div>
+    <div class="cta"><a class="btn" href="/entrevistas/">Quero uma entrevista</a><a class="btn ghost" href="#faco">Ver o que eu faço</a></div>
   </div>
-  <div class="stage"><img fetchpriority="high" decoding="async" width="640" height="640" src="/img/rafael-mariano-sorrindo-com-um-microfone.jpg" alt="Rafael Mariano sorrindo com um microfone em um gramado"><span class="chip">315 mil no Instagram</span></div>
+  <div class="stage"><img fetchpriority="high" decoding="async" width="640" height="640" src="/img/rafael-mariano-sorrindo-com-um-microfone.jpg" alt="Rafael Mariano sorrindo com um microfone em um gramado"><span class="chip">314 mil no Instagram</span></div>
 </div></section>
 
 <div class="proof"><div class="wrap"><div class="stats">
-  <div><b>315 mil</b><span>seguidores no Instagram</span></div>
+  <div><b>314 mil</b><span>seguidores no Instagram</span></div>
   <div><b>50 mil+</b><span>downloads do app Juice</span></div>
   <div><b>CNPI</b><span>analista de investimentos certificado</span></div>
   <div><b>1 livro</b><span><i>Aprenda Ser</i>, Editora Leader</span></div>
+</div>
+<div class="press">
+  <a class="capa" href="https://revistamensch.com.br/carreira-rafael-mariano-voando-alto/" target="_blank" rel="noopener"><img decoding="async" width="400" height="502" src="/img/capa-revista-mensch-rafael-mariano.webp" alt="Capa da Revista MENSCH de outubro de 2022 com Rafael Mariano"><span><small>Capa da Revista MENSCH</small><b>Rafael Mariano voando alto</b><span class="go">Ler a matéria →</span></span></a>
+  <p class="outros"><small>Também na mídia</small><a href="https://www.terra.com.br/noticias/dino/robo-de-investimentos-surpreende-e-revoluciona-mercado-de-renda-variavel,c0c11b2ac013b0aa8d4a31c86d8a3a5adb4o7f34.html" target="_blank" rel="noopener">Terra</a><a href="https://www.agenciaoglobo.com.br/dinonews/Default.aspx?idnot=44658&amp;tit=Rob%C3%B4%20de%20investimentos%20surpreende%20e%20revoluciona%20mercado%20de%20renda%20vari%C3%A1vel%20" target="_blank" rel="noopener">Agência O Globo</a><a class="go" href="/imprensa/">Ver tudo →</a></p>
 </div></div></div>
 
 <section id="faco"><div class="wrap">
   <h2>O que eu faço</h2>
   <p class="lead">Várias frentes, uma mesma forma de trabalhar: entender o problema a fundo e entregar algo que as pessoas usam e lembram.</p>
   <div class="cards">
-    <a class="card" href="/entrevistas/"><small>Para marcas</small><h3>Entrevistas estratégicas</h3><p>Vou até a sua marca, gravo a sua história e publico em Collab no meu perfil, com documento de marca e diretrizes visuais.</p><span class="go">Conhecer as entrevistas →</span></a>
+    <a class="card destaque" href="/entrevistas/">
+      <span class="fotos"><img decoding="async" loading="lazy" width="300" height="400" src="/img/rafael-com-um-artesao-em-frente.jpg" alt="Rafael Mariano entrevistando um artesão em frente ao ateliê"><img decoding="async" loading="lazy" width="300" height="400" src="/img/rafael-entrevistando-uma-mulher-em-um.jpg" alt="Rafael Mariano entrevistando uma mulher em um jardim"><img decoding="async" loading="lazy" width="300" height="400" src="/img/rafael-com-um-vendedor-de-espetinhos.jpg" alt="Rafael Mariano com um vendedor de espetinhos na praia"></span>
+      <small>Para marcas</small><h3>Entrevistas estratégicas</h3><p>Vou até a sua marca, gravo a sua história e publico em Collab no meu perfil, com documento de marca e diretrizes visuais.</p><span class="btn">Conhecer as entrevistas</span></a>
     <a class="card" href="/palestras/"><small>Para eventos</small><h3>Palestras</h3><p>Para escolas, universidades e empresas: tecnologia, mercado financeiro, empreendedorismo e desenvolvimento pessoal.</p><span class="go">Ver as palestras →</span></a>
     <a class="card" href="/juice/"><small>Fundador</small><h3>Juice</h3><p>O app que transforma o tempo de carregamento do celular em pontos. Mais de 50 mil downloads.</p><span class="go">Conhecer o Juice →</span></a>
     <a class="card" href="/desenvolvimento/"><small>Sob encomenda</small><h3>Sites, apps e jogos</h3><p>Do site da sua empresa a um aplicativo completo ou a um jogo de Roblox, com a mesma mão que construiu o Juice.</p><span class="go">Ver projetos →</span></a>
     <a class="card" href="https://www.amazon.com.br/Aprenda-Ser-Rafael-Mariano/dp/8566248589" target="_blank" rel="noopener"><small>Escritor</small><h3>Livro <i>Aprenda Ser</i></h3><p>Meu livro pela Editora Leader, disponível na Amazon.</p><span class="go">Ver na Amazon →</span></a>
-    <a class="card" href="#sobre"><small>Piloto</small><h3>Helicóptero</h3><p>Sou piloto de helicóptero. A disciplina do voo está em tudo o que eu construo em terra.</p><span class="go">Minha história →</span></a>
+    <a class="card" href="#sobre"><small>Piloto</small><h3>Helicóptero</h3><p>Dos helicópteros que eu via passar na praia, em Angra dos Reis, ao Aeroclube de São Paulo. A disciplina do voo está em tudo o que eu construo.</p><span class="go">Minha história →</span></a>
   </div>
 </div></section>
 
 <section class="about alt" id="sobre"><div class="wrap">
-  <img decoding="async" loading="lazy" width="800" height="591" class="p" src="/img/rafael-mariano-sorrindo-durante-palestra-na.jpg" alt="Rafael Mariano sorrindo durante palestra na FIEMG">
+  <img decoding="async" loading="lazy" width="618" height="772" class="p" src="/img/rafael-mariano-piloto-de-helicoptero.webp" alt="Rafael Mariano com uniforme de piloto de helicóptero">
   <div class="prose">
     <h2>Quem é Rafael Mariano</h2>
     <p>Sou <strong>Rafael Mariano</strong>, piloto de helicóptero, desenvolvedor, escritor, palestrante e entrevistador. Também sou <strong>analista de investimentos certificado (CNPI)</strong> e terapeuta.</p>
     <p>Fundei o <strong>Juice</strong>, um aplicativo brasileiro com mais de 50 mil downloads, e hoje desenvolvo sites, apps e jogos. Minha trajetória na aviação foi capa da <a href="https://revistamensch.com.br/carreira-rafael-mariano-voando-alto/" target="_blank" rel="noopener">Revista MENSCH</a>. Já subi em palcos como o Digital Assets Forum, em Londres, e falei para estudantes, universitários e empresas pelo Brasil.</p>
     <p>No Instagram, <a href="https://www.instagram.com/rafaelmariano" target="_blank" rel="noopener">@rafaelmariano</a>, falo com 314 mil pessoas e gravo entrevistas com marcas onde elas acontecem: ateliês, lojas, praias e redações.</p>
+    <blockquote class="fala"><p>“Motivo de orgulho de poder voar. [...] quando passo por cima da casa de minha família é sempre uma emoção.”</p><cite>À <a href="https://revistamensch.com.br/carreira-rafael-mariano-voando-alto/" target="_blank" rel="noopener">Revista MENSCH</a>, outubro de 2022. Foto: J Domingos</cite></blockquote>
     <a class="book" href="https://www.amazon.com.br/Aprenda-Ser-Rafael-Mariano/dp/8566248589" target="_blank" rel="noopener" style="text-decoration:none"><img decoding="async" loading="lazy" width="264" height="368" src="/img/capa-do-livro-aprenda-ser.jpg" alt="Capa do livro Aprenda Ser, de Rafael Mariano"><div><b>Aprenda Ser</b><br><small>Livro de Rafael Mariano, Editora Leader. Ver na Amazon</small></div></a>
   </div>
 </div></section>
@@ -86,19 +97,20 @@
     <img decoding="async" loading="lazy" width="300" height="400" src="/img/rafael-gravando-diante-do-letreiro-da.jpg" alt="Rafael Mariano gravando diante do letreiro da CNN">
     <img decoding="async" loading="lazy" width="560" height="420" src="/img/plateia-levantando-coracoes-de-papel-durante.jpg" alt="Plateia levantando corações de papel durante uma palestra de Rafael Mariano">
     <img decoding="async" loading="lazy" width="560" height="394" src="/img/rafael-trabalhando-no-notebook-nos-bastidores.jpg" alt="Rafael Mariano trabalhando no notebook nos bastidores de um evento">
-    <img decoding="async" loading="lazy" width="300" height="400" src="/img/rafael-entrevistando-uma-mulher-em-um.jpg" alt="Rafael Mariano entrevistando uma mulher em um jardim">
+    <img decoding="async" loading="lazy" width="300" height="400" src="/img/rafael-em-uma-loja-de-cachacas.jpg" alt="Rafael Mariano gravando em uma loja de cachaças">
   </div>
-  <p class="fine" style="margin-top:1.6rem"><a href="/imprensa/">Na mídia</a>: <a href="https://revistamensch.com.br/carreira-rafael-mariano-voando-alto/" target="_blank" rel="noopener">Revista MENSCH (capa: “Rafael Mariano voando alto”)</a>, <a href="https://www.terra.com.br/noticias/dino/robo-de-investimentos-surpreende-e-revoluciona-mercado-de-renda-variavel,c0c11b2ac013b0aa8d4a31c86d8a3a5adb4o7f34.html" target="_blank" rel="noopener">Terra</a>, <a href="http://www.agenciaoglobo.com.br/dinonews/Default.aspx?idnot=44658&amp;tit=Rob%C3%B4%20de%20investimentos%20surpreende%20e%20revoluciona%20mercado%20de%20renda%20vari%C3%A1vel%20" target="_blank" rel="noopener">Agência O Globo</a> e <a href="https://www.mundodomarketing.com.br/noticias-corporativas/conteudo/177085/robo-de-investimentos-surpreende-e-revoluciona-mercado-de-renda-variavel" target="_blank" rel="noopener">Mundo do Marketing</a>.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap">
   <h2>Perguntas frequentes</h2>
-  <details style="border-top:1px solid rgba(128,128,128,.25);padding:1rem 0"><summary style="cursor:pointer;font-weight:600">Quem é Rafael Mariano?</summary><p style="margin:.7rem 0 0">Rafael Mariano é piloto de helicóptero, desenvolvedor de sites, apps e jogos, escritor, palestrante e entrevistador. É analista de investimentos certificado (CNPI) e fundador do Juice.</p></details>
-  <details style="border-top:1px solid rgba(128,128,128,.25);padding:1rem 0"><summary style="cursor:pointer;font-weight:600">Rafael Mariano é o goleiro?</summary><p style="margin:.7rem 0 0">Não. Existe um goleiro brasileiro com o mesmo nome. Este site é de Rafael Mariano, piloto de helicóptero, fundador do Juice e autor do livro Aprenda Ser. No Instagram, o perfil é @rafaelmariano.</p></details>
-  <details style="border-top:1px solid rgba(128,128,128,.25);padding:1rem 0"><summary style="cursor:pointer;font-weight:600">O que é o Juice?</summary><p style="margin:.7rem 0 0">O Juice é um aplicativo brasileiro fundado por Rafael Mariano que transforma o tempo de carregamento do celular em pontos. Tem mais de 50 mil downloads.</p></details>
-  <details style="border-top:1px solid rgba(128,128,128,.25);padding:1rem 0"><summary style="cursor:pointer;font-weight:600">Qual é o livro de Rafael Mariano?</summary><p style="margin:.7rem 0 0">O livro se chama Aprenda Ser, publicado pela Editora Leader, e está disponível na Amazon.</p></details>
-  <details style="border-top:1px solid rgba(128,128,128,.25);padding:1rem 0"><summary style="cursor:pointer;font-weight:600">Rafael Mariano faz palestras?</summary><p style="margin:.7rem 0 0">Sim. Ele fala para escolas, universidades e empresas sobre tecnologia, mercado financeiro, empreendedorismo e desenvolvimento pessoal, e já subiu em palcos como o Digital Assets Forum, em Londres.</p></details>
-  <details style="border-top:1px solid rgba(128,128,128,.25);padding:1rem 0"><summary style="cursor:pointer;font-weight:600">Como funcionam as entrevistas de Rafael Mariano?</summary><p style="margin:.7rem 0 0">Rafael vai até a marca, grava a história dela e publica a entrevista em Collab no perfil @rafaelmariano, no Instagram.</p></details>
+  <div class="faq">
+  <details><summary>Quem é Rafael Mariano?</summary><p>Rafael Mariano é piloto de helicóptero, desenvolvedor de sites, apps e jogos, escritor, palestrante e entrevistador. É analista de investimentos certificado (CNPI) e fundador do Juice.</p></details>
+  <details><summary>Rafael Mariano é o goleiro?</summary><p>Não. Existe um goleiro brasileiro com o mesmo nome. Este site é de Rafael Mariano, piloto de helicóptero, fundador do Juice e autor do livro Aprenda Ser. No Instagram, o perfil é @rafaelmariano.</p></details>
+  <details><summary>O que é o Juice?</summary><p>O Juice é um aplicativo brasileiro fundado por Rafael Mariano que transforma o tempo de carregamento do celular em pontos. Tem mais de 50 mil downloads.</p></details>
+  <details><summary>Qual é o livro de Rafael Mariano?</summary><p>O livro se chama Aprenda Ser, publicado pela Editora Leader, e está disponível na Amazon.</p></details>
+  <details><summary>Rafael Mariano faz palestras?</summary><p>Sim. Ele fala para escolas, universidades e empresas sobre tecnologia, mercado financeiro, empreendedorismo e desenvolvimento pessoal, e já subiu em palcos como o Digital Assets Forum, em Londres.</p></details>
+  <details><summary>Como funcionam as entrevistas de Rafael Mariano?</summary><p>Rafael vai até a marca, grava a história dela e publica a entrevista em Collab no perfil @rafaelmariano, no Instagram.</p></details>
+  </div>
 </div></section>
 
 <section class="final" id="contato"><div class="wrap">
@@ -111,7 +123,7 @@
 <footer><div class="wrap">
   <span>© <span id="y">2026</span> Rafael Mariano · São Paulo, Brasil</span>
   <span>
-    <a href="/entrevistas/">Entrevistas</a> · <a href="/palestras/">Palestras</a> · <a href="/juice/">Juice</a> · <a href="/desenvolvimento/">Desenvolvimento</a>
+    <a href="/entrevistas/">Entrevistas</a> · <a href="/palestras/">Palestras</a> · <a href="/juice/">Juice</a> · <a href="/desenvolvimento/">Desenvolvimento</a> · <a href="/imprensa/">Imprensa</a>
   </span>
   <span>
     <a href="https://www.instagram.com/rafaelmariano" target="_blank" rel="noopener">Instagram</a> ·
